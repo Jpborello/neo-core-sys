@@ -6,9 +6,9 @@ import styles from "./Header.module.css";
 
 const NAV = [
   { href: "/#servicios", label: "Servicios" },
-  { href: "/#casos-de-exito", label: "Casos" },
+  { href: "/casos-de-exito", label: "Casos de éxito" },
+  { href: "/blog", label: "Blog" },
   { href: "/#tecnologias", label: "Stack" },
-  { href: "/#nosotros", label: "Nosotros" },
   { href: "/#faq", label: "FAQ" },
 ];
 

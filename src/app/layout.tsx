@@ -143,6 +143,7 @@ const siteGraph = {
         latitude: SITE.geo.latitude,
         longitude: SITE.geo.longitude,
       },
+      hasMap: SITE.googleMapsUrl,
       areaServed: [
         { "@type": "City", name: "Rosario" },
         { "@type": "City", name: "Santa Fe" },

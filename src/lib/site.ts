@@ -9,6 +9,7 @@ export const SITE = {
   phone: "+5493417981212",
   phoneDisplay: "+54 9 341 798-1212",
   whatsapp: "https://wa.me/5493417981212",
+  googleMapsUrl: "https://maps.app.goo.gl/XbSQLGYFPW3oGbGv6",
   locality: "Rosario",
   region: "Santa Fe",
   country: "AR",
@@ -19,6 +20,7 @@ export const SITE = {
     github: "https://github.com/Jpborello",
   },
   sameAs: [
+    "https://maps.app.goo.gl/XbSQLGYFPW3oGbGv6",
     "https://www.linkedin.com/company/neo-core-sys",
     "https://github.com/Jpborello",
   ],

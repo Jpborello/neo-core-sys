@@ -6,6 +6,7 @@ import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
 import { HOME_FAQS, faqJsonLd } from "@/lib/faqs";
 import { PROJECTS } from "@/lib/projects";
+import { BLOG_POSTS } from "@/lib/blog";
 import { SITE, absoluteUrl, whatsappLink } from "@/lib/site";
 import styles from "./page.module.css";
 
@@ -269,6 +270,12 @@ export default function Home() {
               <CaseCard key={project.id} project={project} />
             ))}
           </div>
+
+          <div style={{ marginTop: "40px", textAlign: "center" }}>
+            <Link href="/casos-de-exito" className="btn btn--ghost">
+              Ver análisis detallado de métricas y arquitectura por proyecto →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -373,12 +380,53 @@ export default function Home() {
         items={HOME_FAQS}
       />
 
-      {/* 06 — CONTACTO */}
+      {/* 06 — BLOG */}
+      <section id="blog" className={styles.section} aria-labelledby="blog-title">
+        <div className="container">
+          <header className={styles.casesHead}>
+            <div>
+              <p className="eyebrow" data-n="06">
+                Blog
+              </p>
+              <h2 id="blog-title" className="section-title">
+                Artículos & <em>Divulgación Técnica</em>
+              </h2>
+              <p className="section-desc">
+                Análisis de costos de software en Argentina, comparativas técnicas y guías de
+                modernización para líderes de empresas.
+              </p>
+            </div>
+            <Link href="/blog" className={styles.onLightLink}>
+              Ver todos los artículos →
+            </Link>
+          </header>
+
+          <div className={styles.blogPreviewGrid}>
+            {BLOG_POSTS.slice(0, 3).map((post) => (
+              <article key={post.slug} className={styles.blogMiniCard}>
+                <div className={styles.blogMiniMeta}>
+                  <span className={styles.blogMiniCategory}>{post.category}</span>
+                  <span className={styles.blogMiniTime}>{post.readTime}</span>
+                </div>
+                <h3 className={styles.blogMiniTitle}>
+                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                </h3>
+                <p className={styles.blogMiniDesc}>{post.description}</p>
+                <Link href={`/blog/${post.slug}`} className={styles.blogMiniRead}>
+                  Leer artículo →
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 07 — CONTACTO */}
       <section id="contacto" className={styles.section} aria-labelledby="contacto-title">
         <div className="container">
           <div className={styles.contact}>
             <div>
-              <p className="eyebrow" data-n="06">
+              <p className="eyebrow" data-n="07">
                 Contacto
               </p>
               <h2 id="contacto-title" className="section-title">

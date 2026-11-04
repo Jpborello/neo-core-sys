@@ -574,6 +574,108 @@
   }
 }
 
+.onLightLink {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ac-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.onLightLink:hover {
+  color: var(--ac);
+}
+
+.blogPreviewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  .blogPreviewGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.blogMiniCard {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.blogMiniCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--ac);
+  box-shadow: 0 12px 24px rgba(22, 19, 15, 0.05);
+}
+
+.blogMiniMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.blogMiniCategory {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: var(--card-2);
+  color: var(--ink-2);
+}
+
+.blogMiniTime {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--mut);
+}
+
+.blogMiniTitle {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.blogMiniTitle a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.blogMiniTitle a:hover {
+  color: var(--ac);
+}
+
+.blogMiniDesc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.blogMiniRead {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ac-text);
+  text-decoration: none;
+}
+
+.blogMiniRead:hover {
+  text-decoration: underline;
+}
+
 /* Filete editorial: se dibuja de izquierda a derecha al entrar en pantalla.
    Sin soporte de animaciones por scroll queda como una línea fija. */
 .section::before {

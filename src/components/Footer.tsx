@@ -24,7 +24,8 @@ export default function Footer() {
             <p className={styles.colTitle}>Navegación</p>
             <ul className={styles.list}>
               <li><Link href="/#servicios">Servicios</Link></li>
-              <li><Link href="/#casos-de-exito">Casos de éxito</Link></li>
+              <li><Link href="/casos-de-exito">Casos de éxito</Link></li>
+              <li><Link href="/blog">Blog & Artículos</Link></li>
               <li><Link href="/#tecnologias">Tecnologías</Link></li>
               <li><Link href="/#nosotros">Nosotros</Link></li>
               <li><Link href="/#faq">Preguntas frecuentes</Link></li>
@@ -54,8 +55,16 @@ export default function Footer() {
                   WhatsApp {SITE.phoneDisplay}
                 </a>
               </li>
-              <li className={styles.plain}>
-                {SITE.locality}, {SITE.region}, Argentina
+              <li>
+                <a
+                  href={SITE.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener"
+                  title="Ver perfil de Neo Core Sys en Google Maps"
+                  style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
+                >
+                  📍 {SITE.locality}, {SITE.region} (Google Maps)
+                </a>
               </li>
             </ul>
           </address>
