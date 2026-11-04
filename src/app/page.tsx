@@ -23,12 +23,12 @@ const KPIS = [
 const SERVICES = [
   {
     tag: "Sistemas",
-    title: "Sistemas a medida",
-    text: "Plataformas SaaS, paneles de control administrativos y flujos con la lógica de negocio de tu empresa. Sin plantillas, sin límites.",
+    title: "Desarrollo de software a medida",
+    text: "Desarrollo de sistemas a medida, plataformas SaaS, paneles de control administrativos y aplicaciones web adaptadas 100% a la lógica de tu empresa. Sin plantillas, sin límites.",
   },
   {
     tag: "E-commerce",
-    title: "E-commerce premium",
+    title: "E-commerce premium y mayorista",
     text: "Venta al público y canales mayoristas B2B con stock automatizado, listas de precios por cliente, pasarelas de pago y logística integrada.",
   },
   {
@@ -125,8 +125,9 @@ export default function Home() {
             </div>
             <div className={styles.side}>
               <p className={styles.lead}>
-                Plataformas web, e-commerce mayorista y agentes de IA que atienden a tus clientes
-                24/7 en menos de un segundo. Código propio, sin comisiones por venta.
+                Software house especializada en desarrollo de software a medida, e-commerce
+                mayorista y agentes de IA que atienden a tus clientes 24/7 en menos de un segundo.
+                Código propio y velocidad nativa, sin comisiones por venta.
               </p>
               <div className={styles.actions}>
                 <Link href="/#contacto" className="btn btn--solid">
@@ -216,7 +217,7 @@ export default function Home() {
                   E-commerce mayorista con IA
                 </Link>
                 <Link href="/desarrollo-software-rosario" className={styles.onDarkLink}>
-                  Software en Rosario →
+                  Desarrollo de Software en Rosario →
                 </Link>
               </div>
             </div>

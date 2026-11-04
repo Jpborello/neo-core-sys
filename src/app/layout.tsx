@@ -32,20 +32,22 @@ const mono = localFont({
 });
 
 const DESCRIPTION =
-  "Software house en Rosario. Desarrollamos software a medida, e-commerce mayorista, plataformas web y agentes de IA que atienden y cierran ventas 24/7. Código propio, sin comisiones por venta.";
+  "Software house en Argentina con base en Rosario. Especialistas en desarrollo de software a medida, e-commerce mayorista B2B, plataformas web y agentes de IA 24/7. Código propio y alto rendimiento.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Neo Core Sys | Software a Medida, E-commerce e IA en Rosario",
+    default: "Neo Core Sys | Software House & Desarrollo de Software a Medida",
     template: "%s | Neo Core Sys",
   },
   description: DESCRIPTION,
   applicationName: SITE.name,
   keywords: [
     "desarrollo de software a medida",
+    "desarrollo de software rosario",
     "software house rosario",
-    "fabricación de software argentina",
+    "fabrica de software argentina",
+    "desarrollo de sistemas a medida",
     "ecommerce mayorista",
     "plataformas web",
     "desarrollo Next.js",
@@ -82,7 +84,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Neo Core Sys | Software a Medida, E-commerce e IA en Rosario",
+    title: "Neo Core Sys | Software House & Desarrollo de Software a Medida",
     description: DESCRIPTION,
     images: ["/og-image.png"],
   },

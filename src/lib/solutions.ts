@@ -13,8 +13,8 @@ export interface Solution {
 export const SOLUTIONS: Solution[] = [
   {
     href: "/desarrollo-software-rosario",
-    label: "Desarrollo de software en Rosario",
-    text: "Software a medida, sistemas de gestión cloud y CRM con IA para empresas de Rosario.",
+    label: "Software a medida en Rosario",
+    text: "Desarrollo de software a medida, sistemas de gestión cloud y CRM con IA para empresas de Rosario.",
   },
   {
     href: "/empresa-de-software-santa-fe",

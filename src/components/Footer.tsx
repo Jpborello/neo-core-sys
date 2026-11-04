@@ -21,7 +21,7 @@ export default function Footer() {
           </div>
 
           <nav className={styles.col} aria-label="Navegación del sitio">
-            <h2 className={styles.colTitle}>Navegación</h2>
+            <p className={styles.colTitle}>Navegación</p>
             <ul className={styles.list}>
               <li><Link href="/#servicios">Servicios</Link></li>
               <li><Link href="/#casos-de-exito">Casos de éxito</Link></li>
@@ -32,7 +32,7 @@ export default function Footer() {
           </nav>
 
           <nav className={styles.col} aria-label="Soluciones">
-            <h2 className={styles.colTitle}>Soluciones</h2>
+            <p className={styles.colTitle}>Soluciones</p>
             <ul className={styles.list}>
               {SOLUTIONS.map((s) => (
                 <li key={s.href}>
@@ -44,7 +44,7 @@ export default function Footer() {
           </nav>
 
           <address className={styles.col}>
-            <h2 className={styles.colTitle}>Contacto</h2>
+            <p className={styles.colTitle}>Contacto</p>
             <ul className={styles.list}>
               <li>
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
