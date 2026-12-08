@@ -1,0 +1,98 @@
+.wrap {
+  padding: 34px 0 30px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.label {
+  margin-bottom: 22px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ac-text);
+}
+
+.viewport {
+  overflow: hidden;
+  /* Los logos aparecen y se van con un fundido en los bordes. */
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  padding: 6px 0 10px;
+  animation: clients-scroll 55s linear infinite;
+}
+
+.viewport:hover .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 176px;
+  padding: 16px 14px 12px;
+  border-radius: 18px;
+  /* Blanco puro: la mayoría de los logos traen fondo blanco y así se funden con la tarjeta. */
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px var(--line), 0 18px 32px -24px rgba(22, 19, 15, 0.5);
+}
+
+.logo {
+  position: relative;
+  width: 140px;
+  height: 76px;
+}
+
+.logo img {
+  object-fit: contain;
+}
+
+.name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Un gap extra al final deja las dos mitades del mismo ancho y el loop no salta. */
+.track li:last-child {
+  margin-right: 18px;
+}
+
+@keyframes clients-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .track {
+    animation: none;
+    padding-inline: var(--pad);
+  }
+
+  .track li[aria-hidden="true"] {
+    display: none;
+  }
+}

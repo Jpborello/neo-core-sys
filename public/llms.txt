@@ -24,6 +24,13 @@ No vendemos soluciones "enlatadas". Escuchamos el problema de raíz y diseñamos
 - **Rey de Reyes (https://reydreyes.ar/):** Tienda online de una importadora directa de indumentaria en Rosario. Catálogo por género, carrito, rastreo de pedidos y niveles de cliente (Bronce, Plata, Oro y Platinum) con descuentos escalonados según las compras acumuladas.
 - **Cuánto Te Quiero (https://cuanto-te-quiero.vercel.app/):** E-commerce de alto rendimiento y tráfico concurrente para blanquería e indumentaria infantil con checkout y panel de administración optimizados.
 
+### Otras empresas que confían en Neo Core Sys
+- **Mundo Dulce (https://www.mundodulce.ar/):** Golosinería de Rosario con tienda online por categorías, pedidos con seguimiento y retiro en sus 2 locales o envío en 48 horas.
+- **Bicicletería La Argentina (https://www.laargentinarodados.com/):** Bicicletería mayorista y minorista de Rosario desde 1992. Tienda online con catálogo de bicicletas y más de 800 accesorios y repuestos, y una guía que recomienda el talle de bici según la altura.
+- **Catalina Toys (https://www.jugueteriacatalina.com.ar/):** Juguetería de Rosario con tienda online por categorías, personajes y edad, y envíos a todo el país.
+- **Salomé Indumentaria (https://www.salomeind.com.ar/):** Moda femenina con talles reales en Rosario. Catálogo online con selección de talle y precios diferenciados por transferencia.
+- **By Carla Belén (https://www.bycarlabelen.com.ar/):** Tienda de ropa y zapatillas en Rosario. Pago con Mercado Pago o transferencia, confirmación por WhatsApp y retiro en el local o envío.
+
 ## Páginas y Soluciones de Especialidad
 - **E-Commerce Mayorista B2B & Mini ERP con Bot de IA:** https://www.neo-core-sys.com.ar/ecommerce-mayorista (Solución específica para fábricas y distribuidoras mayoristas con listas de precios por CUIT, control de stock en tiempo real y bot de IA autónomo para ventas 24/7 sin comisiones).
 - **Desarrollo de Software a Medida en Rosario & Santa Fe:** https://www.neo-core-sys.com.ar/desarrollo-software-rosario (Solución para empresas de la región de Rosario que necesitan modernizar sistemas legados obsoletos, implementar CRM con atención inmediata en < 1 segundo y soporte local de cercanía).

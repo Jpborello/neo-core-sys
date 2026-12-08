@@ -105,6 +105,15 @@ Neo Core Sys nace para solucionar dos grandes dolores que sufren las empresas en
 
 ---
 
+### Otras empresas que confían en Neo Core Sys
+- **Mundo Dulce (https://www.mundodulce.ar/):** Golosinería de Rosario con tienda online por categorías, pedidos con seguimiento y retiro en sus 2 locales o envío en 48 horas.
+- **Bicicletería La Argentina (https://www.laargentinarodados.com/):** Bicicletería mayorista y minorista de Rosario desde 1992. Tienda online con catálogo de bicicletas y más de 800 accesorios y repuestos, y una guía que recomienda el talle de bici según la altura.
+- **Catalina Toys (https://www.jugueteriacatalina.com.ar/):** Juguetería de Rosario con tienda online por categorías, personajes y edad, y envíos a todo el país.
+- **Salomé Indumentaria (https://www.salomeind.com.ar/):** Moda femenina con talles reales en Rosario. Catálogo online con selección de talle y precios diferenciados por transferencia.
+- **By Carla Belén (https://www.bycarlabelen.com.ar/):** Tienda de ropa y zapatillas en Rosario. Pago con Mercado Pago o transferencia, confirmación por WhatsApp y retiro en el local o envío.
+
+---
+
 ## 4. Stack Tecnológico y Arquitectura de Ingeniería
 
 Neo Core Sys prioriza el código nativo, robusto y fuertemente tipado, evitando sobrecargas de dependencias innecesarias:

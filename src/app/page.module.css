@@ -41,64 +41,6 @@
   color: var(--ink-2);
 }
 
-/* --- Marquesina ---------------------------------------------------------- */
-
-.marquee {
-  overflow: hidden;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.track {
-  display: flex;
-  width: max-content;
-  padding: 24px 0;
-  animation: scroll 42s linear infinite;
-}
-
-.track li {
-  display: flex;
-  align-items: center;
-  gap: 56px;
-  padding-right: 56px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
-  color: var(--mut);
-  white-space: nowrap;
-}
-
-.track i {
-  font-style: normal;
-  font-size: 1rem;
-  color: var(--ac);
-}
-
-.marquee:hover .track {
-  animation-play-state: paused;
-}
-
-@keyframes scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    width: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    animation: none;
-    transform: none;
-    padding: 24px var(--pad);
-  }
-
-  .track li[aria-hidden="true"] {
-    display: none;
-  }
-}
-
 /* --- KPIs ---------------------------------------------------------------- */
 
 .kpis {

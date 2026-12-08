@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CaseCard from "@/components/CaseCard";
+import ClientLogos from "@/components/ClientLogos";
 import ContactForm from "@/components/ContactForm";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
@@ -105,7 +106,6 @@ const homeGraph = {
   ],
 };
 
-const CLIENTS = PROJECTS.map((project) => project.name);
 
 export default function Home() {
   const [featured, ...others] = PROJECTS;
@@ -143,17 +143,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MARQUESINA DE CLIENTES */}
-      <div className={styles.marquee} aria-label="Proyectos en producción">
-        <ul className={styles.track}>
-          {[...CLIENTS, ...CLIENTS].map((name, index) => (
-            <li key={`${name}-${index}`} aria-hidden={index >= CLIENTS.length ? true : undefined}>
-              {name}
-              <i aria-hidden="true">✦</i>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* LOGOS DE CLIENTES */}
+      <ClientLogos />
 
       {/* KPIs */}
       <section className={styles.kpis} aria-label="Resultados en producción">
