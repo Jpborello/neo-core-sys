@@ -4,7 +4,7 @@
 
 ---
 
-*Última actualización: 2026-10-18*
+*Última actualización: 2026-12-14*
 
 ---
 
@@ -22,6 +22,8 @@
   * Desarrollo de Software a Medida en Rosario & Santa Fe: https://www.neo-core-sys.com.ar/desarrollo-software-rosario
   * Empresa de Software en Santa Fe (toda la provincia): https://www.neo-core-sys.com.ar/empresa-de-software-santa-fe
   * Desarrollo de Aplicaciones Web y Apps Móviles en Rosario: https://www.neo-core-sys.com.ar/desarrollo-aplicaciones-rosario
+  * CRM para Concesionarias: https://www.neo-core-sys.com.ar/crm-concesionarias
+  * Automatización de WhatsApp con IA: https://www.neo-core-sys.com.ar/automatizacion-whatsapp
 
 ---
 

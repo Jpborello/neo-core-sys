@@ -268,3 +268,24 @@
     transform: scaleX(0);
   }
 }
+
+/* Captura del sistema (landings de producto) */
+
+.shot {
+  margin-bottom: clamp(56px, 8vw, 96px);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.shot figcaption {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--mut);
+}

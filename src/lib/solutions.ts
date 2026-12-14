@@ -31,6 +31,16 @@ export const SOLUTIONS: Solution[] = [
     label: "E-commerce mayorista B2B",
     text: "Venta mayorista online con listas de precios por cliente, mini ERP y bot de IA.",
   },
+  {
+    href: "/crm-concesionarias",
+    label: "CRM para concesionarias",
+    text: "Leads, WhatsApp con IA, stock y tasaciones de usados en un solo sistema.",
+  },
+  {
+    href: "/automatizacion-whatsapp",
+    label: "Automatización de WhatsApp con IA",
+    text: "Un bot que responde con tu stock y tus precios, y deriva al vendedor cuando hace falta.",
+  },
 ];
 
 /** Casos en producción que se citan en las landings locales. */
@@ -55,6 +65,20 @@ export const REGION_CASES = {
     text: "Plataforma de la Asociación de Trabajadores de Farmacia de Rosario. Las farmacias empleadoras presentan sus declaraciones juradas mensuales (DDJJ) y pagan aportes online; incluye escalas salariales, padrón de afiliados, almanaque de pagos y bolsa de trabajo.",
     url: "https://www.atfar.com.ar/",
     cta: "Ver atfar.com.ar ↗",
+  },
+  concesionaria: {
+    pill: "Demo · CRM para concesionarias",
+    name: "La Nueva MP",
+    text: "Demo completa de una concesionaria: web con buscador de autos, simulador de cuotas y cotización del usado, conectada a un CRM con tablero de leads y bot de IA. Los datos son de prueba.",
+    url: "https://consecionaria-crm.vercel.app/",
+    cta: "Ver la demo ↗",
+  },
+  bot: {
+    pill: "Rosario · bot de ventas con IA",
+    name: "El Paquetero",
+    text: "El bot consulta el catálogo con stock y precios mayoristas, arma el carrito mientras conversa y le pasa al cliente un link para confirmar y pagar el pedido en la web.",
+    url: "https://www.elpaquetero.com.ar/",
+    cta: "Ver elpaquetero.com.ar ↗",
   },
   manitos: {
     pill: "Rosario · turnos y SEO local",

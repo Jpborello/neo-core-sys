@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
@@ -43,7 +44,16 @@ export interface LocalLandingProps {
   whatsappCta: string;
   pains: { eyebrow: string; title: React.ReactNode; description: string; items: Card[] };
   advantages: { eyebrow: string; title: React.ReactNode; description: string; items: Card[] };
-  cases: { title: React.ReactNode; description: string; items: CaseItem[] };
+  /** Captura real del sistema, debajo del hero. */
+  screenshot?: { src: string; width: number; height: number; alt: string; caption: string };
+  cases: {
+    eyebrow?: string;
+    /** Texto del enlace del hero que baja a esta sección. */
+    linkLabel?: string;
+    title: React.ReactNode;
+    description: string;
+    items: CaseItem[];
+  };
   faq: { title: React.ReactNode; description: string; items: FaqItem[] };
   cta: { title: React.ReactNode; text: string };
 }
@@ -112,12 +122,27 @@ export default function LocalLanding(props: LocalLandingProps) {
                 Consulta sin cargo
               </a>
               <Link href="#casos" className="link-u">
-                Ver casos reales ↓
+                {props.cases.linkLabel ?? "Ver casos reales"} ↓
               </Link>
             </div>
           </div>
         </div>
       </section>
+
+      {props.screenshot && (
+        <div className="container">
+          <figure className={shared.shot}>
+            <Image
+              src={props.screenshot.src}
+              width={props.screenshot.width}
+              height={props.screenshot.height}
+              alt={props.screenshot.alt}
+              sizes="(max-width: 1240px) 92vw, 1140px"
+            />
+            <figcaption>{props.screenshot.caption}</figcaption>
+          </figure>
+        </div>
+      )}
 
       <section className={shared.section} aria-labelledby="realidad-title">
         <div className="container">
@@ -171,7 +196,7 @@ export default function LocalLanding(props: LocalLandingProps) {
         <div className="container">
           <header className="section-head">
             <p className="eyebrow" data-n="03">
-              Trayectoria comprobada
+              {props.cases.eyebrow ?? "Trayectoria comprobada"}
             </p>
             <h2 id="casos-title" className="section-title">
               {props.cases.title}

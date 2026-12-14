@@ -115,6 +115,44 @@ export const APPS_FAQS: FaqItem[] = [
   },
 ];
 
+export const CRM_FAQS: FaqItem[] = [
+  {
+    q: "¿Qué es un CRM para concesionarias y en qué se diferencia de uno genérico?",
+    a: "Es un sistema que ordena las consultas, los vendedores y el stock de una agencia de autos. A diferencia de un CRM genérico, **cada lead queda asociado a un vehículo** y avanza por las etapas reales de la venta: sin asignar, asignado, en seguimiento, visita o test drive, propuesta enviada y vendido.",
+  },
+  {
+    q: "¿El bot puede responder consultas de autos por WhatsApp?",
+    a: "Sí. El bot conversa con el interesado, registra qué auto busca y si quiere financiar, y **le avisa al vendedor con todos los datos del cliente**. Desde ese momento se pausa en ese chat para que siga una persona.",
+  },
+  {
+    q: "¿Cuánto cuesta un CRM para una concesionaria?",
+    a: "Depende de los módulos, la cantidad de vendedores y si hay que migrar datos o conectar tu web actual. Después de una primera reunión sin cargo te enviamos un **presupuesto por etapas**. El consumo de WhatsApp y del modelo de IA se paga aparte, según el uso.",
+  },
+  {
+    q: "¿Sirve para una agencia de usados chica?",
+    a: "Sí. Se puede **empezar con el tablero de leads y el bot**, y sumar después inventario, tasaciones, rentabilidad o postventa. No hace falta implementar todo junto.",
+  },
+];
+
+export const WHATSAPP_FAQS: FaqItem[] = [
+  {
+    q: "¿Qué diferencia hay entre un bot con IA y uno de opciones?",
+    a: "El de opciones obliga a elegir entre números (\"marcá 1 para ventas\"). El bot con IA **entiende lo que escribe el cliente** y responde con información de tu base de datos: productos, precios, talles y stock.",
+  },
+  {
+    q: "¿El bot puede inventar precios o stock?",
+    a: "Para evitarlo, el bot **trabaja con tu catálogo real** y arma el pedido a partir de los productos cargados en el sistema. Además, el cliente revisa el detalle y confirma en la web antes de que el pedido quede registrado.",
+  },
+  {
+    q: "¿Puedo intervenir yo en una conversación?",
+    a: "Sí. Todas las conversaciones se ven en un panel y podés **apagar el bot en un chat puntual** para seguir vos, o apagarlo por completo. Si un cliente manda un audio o una foto sin texto, queda para que lo atienda una persona.",
+  },
+  {
+    q: "¿Cuánto cuesta automatizar WhatsApp con IA?",
+    a: "Hay dos partes: el **desarrollo**, que depende de qué sistemas haya que conectar, y el **consumo mensual** de WhatsApp y del modelo de IA, que se paga según el uso. En la primera reunión sin cargo estimamos las dos.",
+  },
+];
+
 /** Quita el marcado **negrita** para usarlo como texto plano (JSON-LD, meta). */
 export const stripMarkup = (text: string) => text.replace(/\*\*/g, "");
 

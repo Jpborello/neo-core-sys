@@ -7,6 +7,8 @@ export interface BlogPost {
   description: string;
   publishedAt: string;
   updatedAt: string;
+  /** Landing de servicio relacionada: se enlaza desde el lateral del artículo. */
+  service?: { href: string; label: string };
   readTime: string;
   category: "Costos & Presupuesto" | "Arquitectura & Software" | "Transformación Digital" | "Inteligencia Artificial";
   keywords: string[];
@@ -43,7 +45,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Desglose transparente de costos, factores determinantes, tarifas por hora y cómo evaluar el retorno de inversión antes de contratar una software factory.",
     description:
       "Descubrí cuánto cuesta desarrollar un software a medida en Argentina en 2026. Rangos de precios, horas de desarrollo, comparación con SaaS y cómo evitar sobrecostos.",
-    publishedAt: "2026-02-15",
+    publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     readTime: "9 min de lectura",
     category: "Costos & Presupuesto",
@@ -160,7 +162,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Comparativa exhaustiva entre comprar software estándar o programar una solución exclusiva para tus procesos de negocio.",
     description:
       "Descubrí las diferencias clave entre un software a medida y un SaaS comercial: costos a 3 años, propiedad de los datos, flexibilidad y cuándo elegir cada alternativa.",
-    publishedAt: "2026-02-28",
+    publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     readTime: "8 min de lectura",
     category: "Arquitectura & Software",
@@ -247,7 +249,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Estrategia paso a paso para reemplazar planillas desincronizadas y software de escritorio antiguo por plataformas web rápidas y seguras.",
     description:
       "Aprendé a modernizar sistemas obsoletos en tu empresa: cómo migrar de planillas de cálculo a aplicaciones web modernas en la nube sin frenar la operatoria diaria.",
-    publishedAt: "2026-03-10",
+    publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     readTime: "7 min de lectura",
     category: "Transformación Digital",
@@ -324,12 +326,13 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "agentes-de-inteligencia-artificial-para-empresas-whatsapp-crm",
+    service: { href: "/automatizacion-whatsapp", label: "Automatización de WhatsApp con IA" },
     title: "Agentes de Inteligencia Artificial para empresas: Ventas y atención 24/7 conectadas a tu base de datos",
     subtitle:
       "Cómo un agente autónomo con LLM puede responder sobre stock, cotizar en lenguaje natural y cerrar ventas completas sin intervención humana.",
     description:
       "Conocé cómo implementar agentes de inteligencia artificial en tu empresa: integración con WhatsApp Business, consulta de base de datos en tiempo real y cierre de ventas autónomo.",
-    publishedAt: "2026-03-25",
+    publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     readTime: "9 min de lectura",
     category: "Inteligencia Artificial",
@@ -439,3 +442,4 @@ export const getBlogListSchema = () => ({
     },
   })),
 });
+

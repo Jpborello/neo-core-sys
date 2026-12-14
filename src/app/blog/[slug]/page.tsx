@@ -218,9 +218,17 @@ export default async function BlogDetailPage({ params }: PageProps) {
             <Link href="/#contacto" className="btn btn--solid" style={{ width: "100%", justifyContent: "center" }}>
               Contactar a Neo Core Sys
             </Link>
+            {post.service && (
+              <p style={{ marginTop: "16px", fontSize: "0.95rem" }}>
+                <Link href={post.service.href} className="link-u">
+                  {post.service.label}
+                </Link>
+              </p>
+            )}
           </div>
         </aside>
       </div>
     </article>
   );
 }
+
