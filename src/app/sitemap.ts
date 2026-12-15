@@ -26,6 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: absoluteUrl("/politica-de-privacidad"),
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
     ...SOLUTIONS.map((s) => ({
       url: absoluteUrl(s.href),
       lastModified,

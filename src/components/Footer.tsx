@@ -29,6 +29,7 @@ export default function Footer() {
               <li><Link href="/#tecnologias">Tecnologías</Link></li>
               <li><Link href="/#nosotros">Nosotros</Link></li>
               <li><Link href="/#faq">Preguntas frecuentes</Link></li>
+              <li><Link href="/politica-de-privacidad">Política de privacidad</Link></li>
             </ul>
           </nav>
 

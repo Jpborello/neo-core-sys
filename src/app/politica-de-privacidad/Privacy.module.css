@@ -1,0 +1,157 @@
+.page {
+  padding-top: calc(var(--header-h) + clamp(36px, 5vw, 64px));
+  padding-bottom: clamp(60px, 8vw, 120px);
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--mut);
+  margin-bottom: 24px;
+}
+
+.breadcrumbs a {
+  color: var(--mut);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--ac);
+}
+
+.header {
+  max-width: 860px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.title {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.updated {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--mut);
+  margin-bottom: 20px;
+}
+
+.intro {
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.body {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.toc {
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+
+.tocTitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mut);
+  margin-bottom: 12px;
+}
+
+.tocList {
+  columns: 2;
+  column-gap: 32px;
+  padding-left: 20px;
+  margin: 0;
+  line-height: 1.9;
+}
+
+.tocList a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.tocList a:hover {
+  color: var(--ac-text);
+}
+
+@media (max-width: 640px) {
+  .tocList {
+    columns: 1;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.section h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.section h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.section p,
+.section li {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.section ul,
+.section ol {
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section ul {
+  list-style: disc;
+}
+
+.section ol {
+  list-style: decimal;
+}
+
+.section strong {
+  color: var(--ink);
+}
+
+.section a {
+  color: var(--ac-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.notice {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 0.95rem;
+}
