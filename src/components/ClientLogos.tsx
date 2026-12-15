@@ -16,6 +16,9 @@ export default function ClientLogos() {
       <p id="clientes-title" className={styles.label}>
         Empresas que confían en Neo Core Sys
       </p>
+      <label className={styles.pause}>
+        <input type="checkbox" /> Pausar movimiento
+      </label>
       <div className={styles.viewport}>
         <ul className={styles.track}>
           {loop.map((client, index) => {
@@ -31,8 +34,13 @@ export default function ClientLogos() {
                   aria-label={`${client.name}, ${client.kind}: ver el sitio`}
                 >
                   <span className={styles.logo}>
-                    {/* eager: en un carrusel en movimiento la carga diferida hace que los logos aparezcan de golpe. */}
-                    <Image src={client.logo} alt="" fill sizes="140px" loading="eager" />
+                    <Image
+                      src={client.logo}
+                      alt=""
+                      fill
+                      sizes={`${client.logoWidth ?? 140}px`}
+                      loading={index < 6 ? "eager" : "lazy"}
+                    />
                   </span>
                   <span className={styles.name}>{client.name}</span>
                 </a>

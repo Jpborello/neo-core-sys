@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE, absoluteUrl } from "@/lib/site";
 import "./globals.css";
 
-// Fuentes autoalojadas (sin pedidos a Google) y precargadas por next/font.
+// Fuentes autoalojadas (sin pedidos a Google) con precarga selectiva.
 const sans = localFont({
   src: "./fonts/Inter-latin.woff2",
   variable: "--font-sans-loaded",
@@ -28,11 +28,12 @@ const mono = localFont({
   src: "./fonts/JetBrainsMono-latin.woff2",
   variable: "--font-mono-loaded",
   weight: "100 800",
+  preload: false,
   display: "swap",
 });
 
 const DESCRIPTION =
-  "Software house en Argentina con base en Rosario. Especialistas en desarrollo de software a medida, e-commerce mayorista B2B, plataformas web y agentes de IA 24/7. Código propio y alto rendimiento.";
+  "Desarrollo de software a medida en Rosario, Argentina. Creamos plataformas web, e-commerce B2B y agentes de inteligencia artificial para empresas.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

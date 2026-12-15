@@ -51,7 +51,7 @@ export default function Header() {
 
           <nav className={styles.nav} aria-label="Principal">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className={styles.link}>
+              <Link key={item.href} href={item.href} prefetch={false} className={styles.link}>
                 {item.label}
               </Link>
             ))}
@@ -82,7 +82,7 @@ export default function Header() {
       >
         <nav className={styles.drawerNav} aria-label="Menú móvil">
           {NAV.map((item, index) => (
-            <Link key={item.href} href={item.href} className={styles.drawerLink} onClick={closeMenu}>
+            <Link key={item.href} href={item.href} prefetch={false} className={styles.drawerLink} onClick={closeMenu}>
               <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               {item.label}
             </Link>
