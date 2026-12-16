@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Desarrollo de Software a Medida en Rosario",
-  description: "Software house boutique en Rosario. Desarrollamos software a medida, sistemas de gestión cloud, modernización de sistemas obsoletos y CRM con bot de IA para empresas de Rosario y la región.",
+  description: "Empresa de desarrollo de software en Rosario: sistemas de gestión a medida, apps web, e-commerce y CRM con IA. Trato directo con los programadores y casos reales en Rosario.",
   keywords: "desarrollo de software a medida rosario, software a medida rosario, desarrollo de software rosario, empresa de software rosario, software house rosario argentina, programadores rosario, crm rosario",
   alternates: {
     canonical: "/desarrollo-software-rosario",

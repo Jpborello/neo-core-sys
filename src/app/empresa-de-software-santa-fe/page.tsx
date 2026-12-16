@@ -3,9 +3,9 @@ import LocalLanding from "@/components/LocalLanding";
 import { SANTA_FE_FAQS } from "@/lib/faqs";
 import { REGION_CASES } from "@/lib/solutions";
 
-const TITLE = "Empresa de Software en Santa Fe";
+const TITLE = "Empresa de Software y Software Factory en Santa Fe";
 const DESCRIPTION =
-  "Empresa de desarrollo de software para toda la provincia de Santa Fe: sistemas de gestión a medida, portales institucionales, e-commerce y CRM con IA. Base en Rosario y trabajo remoto con empresas de toda la provincia.";
+  "Software factory santafesina con base en Rosario: sistemas de gestión a medida, e-commerce, portales y CRM con IA para empresas de Santa Fe capital, Rafaela y toda la provincia.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,7 +49,7 @@ export default function EmpresaSoftwareSantaFePage() {
           Empresa de <em>software</em> para empresas de Santa Fe.
         </>
       }
-      lead="Neo Core Sys es una empresa de desarrollo de software santafesina. Desde Rosario diseñamos y programamos sistemas a medida para empresas, comercios e instituciones de Santa Fe capital, Rafaela, Reconquista, Venado Tuerto y toda la provincia, con trato directo con quienes escriben el código."
+      lead="Neo Core Sys es una empresa de desarrollo de software (software factory) santafesina. Desde Rosario diseñamos y programamos sistemas a medida para empresas, comercios e instituciones de Santa Fe capital, Rafaela, Reconquista, Venado Tuerto y toda la provincia, con trato directo con quienes escriben el código."
       whatsappHero="Hola! Tengo una empresa en Santa Fe y quiero cotizar un software a medida."
       whatsappCta="Hola! Quiero coordinar una reunion sobre un desarrollo de software para mi empresa en Santa Fe."
       pains={{

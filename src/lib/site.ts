@@ -25,7 +25,7 @@ export const SITE = {
     "https://github.com/Jpborello",
   ],
   /** Fecha de última actualización de contenido (ISO). Se usa en sitemap y JSON-LD. */
-  lastUpdated: "2026-12-14",
+  lastUpdated: "2026-12-16",
 } as const;
 
 export const absoluteUrl = (path = "/") =>

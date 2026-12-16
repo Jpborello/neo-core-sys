@@ -3,6 +3,8 @@ import { SITE, absoluteUrl } from "./site";
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Título para Google (≈60 caracteres). Si falta, se usa title. */
+  seoTitle?: string;
   subtitle: string;
   description: string;
   publishedAt: string;
@@ -41,10 +43,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "cuanto-cuesta-desarrollar-un-software-a-medida-en-argentina",
     title: "Cuánto cuesta desarrollar un software a medida en Argentina (Guía 2026)",
+    seoTitle: "¿Cuánto cuesta un software a medida? Precios Argentina 2026",
     subtitle:
       "Desglose transparente de costos, factores determinantes, tarifas por hora y cómo evaluar el retorno de inversión antes de contratar una software factory.",
     description:
-      "Descubrí cuánto cuesta desarrollar un software a medida en Argentina en 2026. Rangos de precios, horas de desarrollo, comparación con SaaS y cómo evitar sobrecostos.",
+      "Precios 2026 en Argentina: un MVP va de USD 2.000 a 4.500 y un sistema de gestión de USD 4.500 a 10.000. Qué define el costo, plazos y cómo evitar sobrecostos.",
     publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     readTime: "9 min de lectura",
@@ -52,6 +55,8 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: [
       "cuanto cuesta desarrollar un software a medida en argentina",
       "costo desarrollo software argentina 2026",
+      "cuanto cuesta un software",
+      "cuanto vale un software",
       "precio software a medida rosario",
       "presupuesto software factory argentina",
       "desarrollo de sistemas a medida precios",
@@ -158,16 +163,20 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "software-a-medida-vs-saas-comercial-cual-elegir",
     title: "Software a Medida vs. SaaS Enlatado: ¿Cuándo conviene programar tu propia plataforma?",
+    seoTitle: "Software a Medida vs. Enlatado (SaaS): ¿Cuál conviene?",
     subtitle:
       "Comparativa exhaustiva entre comprar software estándar o programar una solución exclusiva para tus procesos de negocio.",
     description:
-      "Descubrí las diferencias clave entre un software a medida y un SaaS comercial: costos a 3 años, propiedad de los datos, flexibilidad y cuándo elegir cada alternativa.",
+      "Software a medida o enlatado (SaaS): comparamos costos a 3 años, propiedad de los datos y flexibilidad, y te contamos cuándo conviene cada uno.",
     publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     readTime: "8 min de lectura",
     category: "Arquitectura & Software",
     keywords: [
       "software a medida vs saas",
+      "software a medida vs enlatado",
+      "software enlatado",
+      "saas vs software a la medida",
       "desarrollo propio vs software comercial",
       "ventajas software a medida pymes",
       "cuando desarrollar software propio",

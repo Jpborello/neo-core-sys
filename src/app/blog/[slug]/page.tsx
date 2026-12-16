@@ -29,14 +29,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = absoluteUrl(`/blog/${post.slug}`);
 
   return {
-    title: `${post.title} | Neo Core Sys Blog`,
+    // absolute: evita que el template del layout agregue "| Neo Core Sys" otra vez.
+    title: { absolute: `${post.seoTitle ?? post.title} | Neo Core Sys` },
     description: post.description,
     keywords: post.keywords,
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
     openGraph: {
-      title: post.title,
+      title: post.seoTitle ?? post.title,
       description: post.description,
       url: pageUrl,
       siteName: SITE.name,

@@ -3,9 +3,9 @@ import LocalLanding from "@/components/LocalLanding";
 import { APPS_FAQS } from "@/lib/faqs";
 import { REGION_CASES } from "@/lib/solutions";
 
-const TITLE = "Desarrollo de Aplicaciones Web y Apps en Rosario";
+const TITLE = "Desarrollo Web y de Aplicaciones en Rosario";
 const DESCRIPTION =
-  "Desarrollo de aplicaciones web, apps móviles Android/iOS y sitios web profesionales en Rosario. Diseño UI/UX, Next.js, Flutter y PostgreSQL, con SEO para aparecer en Google y en ChatGPT.";
+  "Desarrollo web y de aplicaciones en Rosario: apps web a medida, apps Android/iOS y sitios profesionales con diseño UI/UX y SEO para aparecer en Google y en ChatGPT.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -47,7 +47,7 @@ export default function DesarrolloAplicacionesRosarioPage() {
           Desarrollo de <em>aplicaciones</em> web y apps en Rosario.
         </>
       }
-      lead="Diseñamos y programamos aplicaciones web, apps móviles para Android e iOS y sitios web profesionales en Rosario. Desde la idea y el diseño de cada pantalla hasta la publicación, el posicionamiento en Google y el soporte."
+      lead="Desarrollo web y de aplicaciones en Rosario: diseñamos y programamos aplicaciones web, apps móviles para Android e iOS y sitios web profesionales en Rosario. Desde la idea y el diseño de cada pantalla hasta la publicación, el posicionamiento en Google y el soporte."
       whatsappHero="Hola! Estoy en Rosario y quiero cotizar el desarrollo de una aplicacion."
       whatsappCta="Hola! Quiero coordinar una reunion para desarrollar una aplicacion."
       pains={{
