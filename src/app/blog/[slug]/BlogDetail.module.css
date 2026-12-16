@@ -251,3 +251,16 @@
   border-radius: 16px;
   padding: 24px;
 }
+
+
+.calculator {
+  margin-top: 28px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+}
+
+.calculator > p {
+  margin-bottom: 20px;
+}

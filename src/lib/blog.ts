@@ -36,6 +36,8 @@ export interface BlogPost {
       rows: string[][];
     };
     list?: string[];
+    /** Muestra la calculadora de costos interactiva al final de la sección. */
+    calculator?: boolean;
   }>;
 }
 
@@ -49,7 +51,8 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "Precios 2026 en Argentina: un MVP va de USD 2.000 a 4.500 y un sistema de gestión de USD 4.500 a 10.000. Qué define el costo, plazos y cómo evitar sobrecostos.",
     publishedAt: "2026-11-04",
-    updatedAt: "2026-11-04",
+    updatedAt: "2026-12-16",
+    service: { href: "/calculadora-costo-software", label: "Calculadora de costos" },
     readTime: "9 min de lectura",
     category: "Costos & Presupuesto",
     keywords: [
@@ -95,6 +98,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         id: "rangos-precios",
+        calculator: true,
         title: "2. Rangos de inversión de referencia en el mercado argentino",
         content: [
           "Para brindar claridad presupuestaria, en la industria del software se suelen categorizar los proyectos en tres niveles de envergadura. Estos valores corresponden a desarrollos profesionales con código nativo, arquitectura escalable y soporte técnico garantizado:",
@@ -140,7 +144,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "En Neo Core Sys trabajamos bajo una metodología transparente dividida en etapas claras:",
           "1. Fase de Discovery & Relevamiento: Analizamos el flujo operativo real de tu negocio, no solo lo que decís que querés, sino cómo trabajan tus empleados y qué fricciones tienen a diario.",
           "2. Especificación Técnica y Prototipado: Presentamos el diagrama de arquitectura, el modelo de datos y el flujo de pantallas antes de tirar la primera línea de código.",
-          "3. Desarrollo iterativo por sprints: Entregas funcionales cada 2 semanas para que puedas validar y usar los módulos en producción de forma progresiva.",
+          "3. Desarrollo iterativo por sprints: Entregas funcionales cada 2 semanas para que puedas validar y usar los módulos en producción de forma progresiva. Cada etapa se paga recién cuando la ves funcionando: no pedimos anticipo, solo se adelanta el dominio y el servidor.",
           "4. Puesta en marcha, capacitación y garantía: Despliegue con monitoreo 24/7 y garantía de soporte ante cualquier eventualidad técnica.",
         ],
       },

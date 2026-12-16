@@ -8,6 +8,12 @@ export interface FaqItem {
   a: string;
 }
 
+/** Forma de pago. Se repite en la home y en la calculadora: tiene que ser siempre la misma. */
+export const PAGO_FAQ: FaqItem = {
+  q: "¿Tengo que pagar todo por adelantado?",
+  a: "No. **No hay anticipo**: dividimos el proyecto en etapas cortas y cada una se paga **recién cuando la ves funcionando**. Lo único que se abona antes es el **dominio y el servidor**, porque son costos de terceros a tu nombre.",
+};
+
 export const HOME_FAQS: FaqItem[] = [
   {
     q: "¿Qué diferencia a Neo Core Sys de usar WordPress, Shopify o Tiendanube?",
@@ -29,6 +35,7 @@ export const HOME_FAQS: FaqItem[] = [
     q: "¿Cuáles son los tiempos de entrega y cómo trabajamos durante el proyecto?",
     a: "Trabajamos con metodologías ágiles y transparentes. Los sitios institucionales o catálogos digitales suelen entregarse en **2 a 3 semanas**; las plataformas a medida (e-commerce + mini ERP, turnos, portales institucionales) llevan entre **4 y 8 semanas**. Cada semana tenés una demo funcional para probar avances antes del lanzamiento.",
   },
+  PAGO_FAQ,
   {
     q: "¿Dónde está Neo Core Sys y a qué empresas atiende?",
     a: "Somos una software house con base en **Rosario, Santa Fe, Argentina**. Trabajamos con empresas, distribuidoras y comercios de toda la Argentina y Latinoamérica, con gestión y soporte 100% cloud y reuniones presenciales en Rosario cuando hacen falta.",
@@ -150,6 +157,26 @@ export const WHATSAPP_FAQS: FaqItem[] = [
   {
     q: "¿Cuánto cuesta automatizar WhatsApp con IA?",
     a: "Hay dos partes: el **desarrollo**, que depende de qué sistemas haya que conectar, y el **consumo mensual** de WhatsApp y del modelo de IA, que se paga según el uso. En la primera reunión sin cargo estimamos las dos.",
+  },
+];
+
+export const COSTOS_FAQS: FaqItem[] = [
+  PAGO_FAQ,
+  {
+    q: "¿El resultado de la calculadora es un presupuesto?",
+    a: "No, es una **estimación orientativa** en dólares para que sepas en qué rango te movés. El presupuesto exacto sale de una reunión de relevamiento **sin cargo**, donde vemos cómo trabaja tu negocio y qué necesita de verdad.",
+  },
+  {
+    q: "¿Por qué hay tanta diferencia entre el mínimo y el máximo?",
+    a: "Porque dos proyectos del mismo tipo pueden ser muy distintos: la cantidad de pantallas, los tipos de usuario, los reportes y las integraciones cambian el trabajo. Por eso damos un **rango** y lo cerramos después del relevamiento.",
+  },
+  {
+    q: "¿Qué pasa si quiero arrancar con algo más chico?",
+    a: "Es lo que recomendamos. Se puede **empezar con lo esencial** y sumar módulos después. Como pagás por etapas, invertís a medida que ves resultados.",
+  },
+  {
+    q: "¿De quién es el sistema cuando termina el proyecto?",
+    a: "Tuyo. Con el pago final te entregamos el **código, el dominio y los accesos**. No pagás comisiones por venta ni licencias por usuario.",
   },
 ];
 

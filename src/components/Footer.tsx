@@ -26,6 +26,7 @@ export default function Footer() {
               <li><Link href="/#servicios">Servicios</Link></li>
               <li><Link href="/casos-de-exito">Casos de éxito</Link></li>
               <li><Link href="/blog">Blog & Artículos</Link></li>
+              <li><Link href="/calculadora-costo-software">Calculadora de costos</Link></li>
               <li><Link href="/#tecnologias">Tecnologías</Link></li>
               <li><Link href="/#nosotros">Nosotros</Link></li>
               <li><Link href="/#faq">Preguntas frecuentes</Link></li>

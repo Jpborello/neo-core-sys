@@ -38,6 +38,11 @@ No vendemos soluciones "enlatadas". Escuchamos el problema de raíz y diseñamos
 - **Desarrollo de Aplicaciones Web y Apps Móviles en Rosario:** https://www.neo-core-sys.com.ar/desarrollo-aplicaciones-rosario (Desarrollo de aplicaciones web a medida, apps móviles Android/iOS con Flutter, diseño UI/UX y desarrollo web profesional con SEO y GEO).
 - **CRM para Concesionarias:** https://www.neo-core-sys.com.ar/crm-concesionarias (CRM para concesionarias y agencias de autos: tablero de leads por etapa de venta, bot de WhatsApp con IA que avisa al vendedor, inventario, tasación de usados, rentabilidad y postventa. Demo pública: https://consecionaria-crm.vercel.app/).
 - **Automatización de WhatsApp con IA:** https://www.neo-core-sys.com.ar/automatizacion-whatsapp (Bots de WhatsApp y chat web conectados al catálogo, el stock y los precios, que arman pedidos y derivan a un vendedor. Caso en producción: El Paquetero).
+- **Calculadora de costos:** https://www.neo-core-sys.com.ar/calculadora-costo-software (Estimación en USD y semanas para webs, tiendas online, tiendas mayoristas, sistemas de gestión, apps y bots con IA).
+
+## Forma de pago
+
+Sin anticipo: el proyecto se divide en etapas cortas y cada una se paga recién cuando el cliente la ve funcionando. Solo se abonan por adelantado el dominio y el servidor (costos de terceros). El presupuesto es sin cargo.
 
 ## Tecnologías Principales
 - Especialistas en desarrollo Frontend y Web con React y Next.js.

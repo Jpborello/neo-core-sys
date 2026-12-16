@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CostCalculator from "@/components/CostCalculator";
 import JsonLd from "@/components/JsonLd";
 import { BLOG_POSTS, getBlogPostBySlug } from "@/lib/blog";
 import { SITE, absoluteUrl } from "@/lib/site";
@@ -183,6 +184,13 @@ export default async function BlogDetailPage({ params }: PageProps) {
                       ))}
                     </tbody>
                   </table>
+                </div>
+              )}
+
+              {section.calculator && (
+                <div className={styles.calculator}>
+                  <p className={styles.calloutTitle}>Calculá el costo de tu proyecto</p>
+                  <CostCalculator id="calculadora" compact />
                 </div>
               )}
 
