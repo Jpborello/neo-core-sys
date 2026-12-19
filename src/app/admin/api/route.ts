@@ -52,6 +52,45 @@ export async function POST(request: Request) {
       const logout = await post("/auth/v1/logout?scope=local", {}, auth);
       return reply({}, logout.ok ? 200 : 401);
     }
+    const storeRpc = (activate?: boolean) =>
+      post(
+        "/rest/v1/rpc/neo_admin_store",
+        { company: input.client, activate },
+        auth,
+      );
+    if (input?.action === "store") {
+      const state = await storeRpc();
+      if (!state.ok) return reply({}, state.status);
+      const { storeFor, readCatalog, searchCatalog } = await import(
+        "@/lib/neoStore"
+      );
+      const store = storeFor(input.client);
+      if (!store) return reply({ configured: false, enabled: false });
+      const { enabled } = await state.json();
+      const info = { configured: true, enabled, origin: store.origin };
+      if (input.operation === "status") return reply(info);
+      if (!["test", "enable", "disable", "search"].includes(input.operation))
+        return reply({}, 400);
+      if (input.operation === "search" && !enabled) return reply({}, 403);
+      const items =
+        input.operation === "disable" ? [] : await readCatalog(store);
+      if (input.operation === "enable" || input.operation === "disable") {
+        const updated = await storeRpc(input.operation === "enable");
+        if (!updated.ok) return reply({}, updated.status);
+        info.enabled = (await updated.json()).enabled;
+      }
+      const results =
+        input.operation === "search"
+          ? searchCatalog(
+              items,
+              store.origin,
+              String(input.query || "").slice(0, 150),
+              String(input.size || "").slice(0, 20),
+              String(input.color || "").slice(0, 40),
+            )
+          : [];
+      return reply({ ...info, count: items.length, results });
+    }
     if (input?.action === "lab" || input?.action === "usage") {
       const rpc = (operation: string, usage_data?: Usage) =>
         post(
@@ -86,13 +125,30 @@ export async function POST(request: Request) {
       const context = await rpc("context");
       if (!context.ok) return reply({}, context.status);
       const company = await context.json();
+      let catalog = "";
+      if (input.catalog === true) {
+        const state = await storeRpc();
+        if (!state.ok) return reply({}, state.status);
+        const { storeFor, readCatalog, searchCatalog, catalogPrompt } =
+          await import("@/lib/neoStore");
+        const store = storeFor(input.client);
+        if (!store || !(await state.json()).enabled) return reply({}, 424);
+        const items = await readCatalog(store);
+        const hits = searchCatalog(
+          items,
+          store.origin,
+          messages.at(-1).content,
+        );
+        catalog = catalogPrompt(hits);
+      }
       const { companyPrompt } = await import("@/lib/companyAssistant");
       const { askConfiguredAssistant } = await import("@/lib/neoAssistant");
       let usage: Usage | null = null;
       let saved = false;
       const answer = await askConfiguredAssistant(
         messages.map(({ role, content }: ChatMessage) => ({ role, content })),
-        companyPrompt(company.name, { name, instructions }, company.docs),
+        companyPrompt(company.name, { name, instructions }, company.docs) +
+          catalog,
         companyModel(model),
         async (row) => {
           usage = row;

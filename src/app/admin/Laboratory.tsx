@@ -11,10 +11,12 @@ const blank = { name: "", instructions: "", model: defaultCompanyModel };
 export default function Laboratory({
   bots,
   demo,
+  allowCatalog,
   send,
 }: {
   bots: (Draft & { id: string; enabled: boolean })[];
   demo: boolean;
+  allowCatalog: boolean;
   send: (data: object) => Promise<Result>;
 }) {
   const [id, choose] = useState(bots[0]?.id || "");
@@ -23,6 +25,7 @@ export default function Laboratory({
     (ChatMessage & { result?: Result })[]
   >([]);
   const [question, setQuestion] = useState("");
+  const [catalog, setCatalog] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   function clear() {
@@ -41,15 +44,14 @@ export default function Laboratory({
     setError("");
     try {
       const result = await send({
+        catalog,
         name: draft.name,
         instructions: draft.instructions,
         model: draft.model || "",
-        messages: next
-          .slice(-8)
-          .map(({ role, content }) => ({
-            role,
-            content: content.slice(0, 8000),
-          })),
+        messages: next.slice(-8).map(({ role, content }) => ({
+          role,
+          content: content.slice(0, 8000),
+        })),
       });
       if (!result.answer) {
         setError(
@@ -133,6 +135,20 @@ export default function Laboratory({
             <p>Ingresá al panel real para probar el modelo.</p>
           ) : (
             <>
+              {allowCatalog && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={catalog}
+                    onChange={(e) => {
+                      setCatalog(e.target.checked);
+                      setMessages([]);
+                    }}
+                  />{" "}
+                  Consultar catálogo en vivo y enviar coincidencias a
+                  OpenRouter. Cambiar esta opción reinicia el chat.
+                </label>
+              )}
               <p>
                 Cada consulta puede generar cargos. OpenRouter recibe las
                 instrucciones, el conocimiento habilitado y los últimos 8

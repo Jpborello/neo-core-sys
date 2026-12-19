@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import s from "./panel.module.css";
 import Laboratory from "./Laboratory";
+import Integrations from "./Integrations";
 import { companyModel, defaultCompanyModel } from "./model.mjs";
 
 type Company = { id: string; name: string; slug: string; active: boolean };
@@ -107,6 +108,7 @@ const tabs = [
   "Mensajes",
   "Consumo",
   "Probar asistente",
+  "Integraciones",
 ];
 const date = (value: string) =>
   new Date(value).toLocaleString("es-AR", {
@@ -149,6 +151,8 @@ export default function Panel({ demo }: { demo: boolean }) {
       },
       body: JSON.stringify({ action, ...data }),
     });
+    if (res.status === 424)
+      throw Error("Conectá primero la tienda desde Integraciones.");
     if (res.status === 409) throw Error("Ese identificador ya está en uso.");
     if (res.status === 403)
       throw Error("No tenés permiso para esta operación.");
@@ -622,11 +626,26 @@ export default function Panel({ demo }: { demo: boolean }) {
                       ))}
                     </>
                   )}
+                  {tab === 6 &&
+                    (own || !token || !company.active ? (
+                      <p>
+                        Disponible para empresas activas de clientes en el panel
+                        real.
+                      </p>
+                    ) : (
+                      <Integrations
+                        key={selected}
+                        request={(data) =>
+                          api("store", { ...data, client: selected })
+                        }
+                      />
+                    ))}
                   {tab === 5 && (
                     <Laboratory
                       key={selected}
                       bots={detail.bots}
                       demo={!token}
+                      allowCatalog={!own && company.active}
                       send={(data) => api("lab", { ...data, client: selected })}
                     />
                   )}

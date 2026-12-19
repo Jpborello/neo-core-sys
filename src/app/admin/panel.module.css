@@ -216,3 +216,10 @@ body:has(.panel) > :not(main, script, style, nextjs-portal) {
   margin-right: 5%;
   background: var(--card);
 }
+.search {
+  margin-top: 24px;
+}
+.search label {
+  min-width: 0;
+  flex: 1 1 120px;
+}
