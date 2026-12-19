@@ -148,7 +148,12 @@ export async function connectClient(client: HubClient, input: { code: string; wa
   if (input.wabaId && !/^\d+$/.test(input.wabaId)) throw new Error("Meta no devolvió la cuenta de WhatsApp. Probá de nuevo.");
 
   // Según cómo abrió la ventana, Meta ata el código a una dirección de vuelta distinta: se prueban las posibles.
-  const redirects: (string | null)[] = [null, input.pageUrl || null, "https://www.neo-core-sys.com.ar/", ""];
+  const redirects: (string | null)[] = [
+    null,
+    "https://staticxx.facebook.com/x/connect/xd_arbiter/",
+    "https://www.neo-core-sys.com.ar/",
+    input.pageUrl || null,
+  ];
   let token = "";
   let lastError = "";
   for (const redirect of [...new Set(redirects)]) {
@@ -163,7 +168,7 @@ export async function connectClient(client: HubClient, input: { code: string; wa
     }
     lastError = `(${res.status}): ${tokenData?.error?.message || ""}`;
     console.warn(`[whatsapp-hub] redirect_uri=${redirect === null ? "(sin)" : JSON.stringify(redirect)} rechazado ${lastError}`);
-    if (!/redirect_uri/i.test(lastError)) break; // otro problema (código vencido o usado): no tiene sentido seguir
+    if (/been used|expired|vencid/i.test(lastError)) break; // código usado o vencido: no tiene sentido seguir
   }
   if (!token) throw new Error(`Meta no aceptó el registro ${lastError}`.slice(0, 300));
 
