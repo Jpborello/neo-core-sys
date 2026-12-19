@@ -2,10 +2,11 @@
 import { useState, type FormEvent } from "react";
 import type { Usage, ChatMessage } from "@/lib/neoAssistant";
 import s from "./panel.module.css";
+import { defaultCompanyModel } from "./model.mjs";
 
 type Draft = { name: string; instructions: string; model: string | null };
 type Result = { answer: string | null; usage: Usage | null; saved: boolean };
-const blank = { name: "", instructions: "", model: "" };
+const blank = { name: "", instructions: "", model: defaultCompanyModel };
 
 export default function Laboratory({
   bots,
@@ -111,7 +112,7 @@ export default function Laboratory({
           <label>
             Modelo de OpenRouter
             <input
-              placeholder="Predeterminado del servidor"
+              placeholder={defaultCompanyModel}
               maxLength={120}
               value={draft.model || ""}
               onChange={(e) => update({ ...draft, model: e.target.value })}

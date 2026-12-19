@@ -1,4 +1,5 @@
 import type { Usage, ChatMessage } from "@/lib/neoAssistant";
+import { companyModel } from "../model.mjs";
 export const maxDuration = 75;
 
 const reply = (body: unknown, status = 200) =>
@@ -92,7 +93,7 @@ export async function POST(request: Request) {
       const answer = await askConfiguredAssistant(
         messages.map(({ role, content }: ChatMessage) => ({ role, content })),
         companyPrompt(company.name, { name, instructions }, company.docs),
-        model,
+        companyModel(model),
         async (row) => {
           usage = row;
           saved = (await rpc("record", row)).ok;
@@ -118,6 +119,11 @@ export async function POST(request: Request) {
     }
     if (!["list", "detail", "create", "doc", "bot"].includes(input?.action))
       return reply({}, 400);
+    if (input.action === "bot") {
+      if (input.model != null && typeof input.model !== "string")
+        return reply({}, 400);
+      input.model = companyModel(input.model);
+    }
     const result = await post(
       "/rest/v1/rpc/neo_admin",
       { payload: input },

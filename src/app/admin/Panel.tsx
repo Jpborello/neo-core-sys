@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import s from "./panel.module.css";
 import Laboratory from "./Laboratory";
+import { companyModel, defaultCompanyModel } from "./model.mjs";
 
 type Company = { id: string; name: string; slug: string; active: boolean };
 type Bot = {
@@ -447,8 +448,8 @@ export default function Panel({ demo }: { demo: boolean }) {
                               <input
                                 name="model"
                                 maxLength={120}
-                                placeholder="Predeterminado del servidor"
-                                defaultValue={bot?.model || ""}
+                                placeholder={defaultCompanyModel}
+                                defaultValue={companyModel(bot?.model)}
                               />
                             </label>
                           </>

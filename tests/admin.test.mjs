@@ -46,6 +46,13 @@ test("Auth verifica el rol y nunca devuelve refresh_token ni la clave de servici
   assert.deepEqual(await (await send(create, "Bearer demo")).json(), {
     slug: "demo",
   });
+  for (const model of [undefined, null, "  ", "otro/modelo"]) {
+    await send({ action: "bot", model }, "Bearer demo");
+    assert.equal(
+      JSON.parse(calls.at(-1).body).payload.model,
+      model?.trim() || "deepseek/deepseek-v4-flash-0731",
+    );
+  }
   assert.equal((await send({ action: "logout" }, "Bearer demo")).status, 200);
   assert.ok(calls.at(-1).url.endsWith("/logout?scope=local"));
 });
