@@ -1,0 +1,203 @@
+import crypto from "node:crypto";
+
+// Central de WhatsApp oficial de Neo Core Sys (Meta Tech Provider).
+// Cada cliente conecta su número desde neo-core-sys.com.ar/conectar-whatsapp/<clave> y la central
+// se lo pasa a su tienda. Los avisos de Meta van directo a cada tienda; si alguno llega acá, se reenvía.
+
+const VERSION = process.env.NEXT_PUBLIC_META_GRAPH_VERSION || "v27.0";
+const GRAPH = `https://graph.facebook.com/${VERSION}`;
+
+export function hubConfig() {
+  return {
+    appId: process.env.NEXT_PUBLIC_META_APP_ID || "",
+    configId: process.env.NEXT_PUBLIC_META_CONFIG_ID || "",
+    appSecret: process.env.META_APP_SECRET || "",
+    verifyToken: process.env.META_WEBHOOK_VERIFY_TOKEN || "",
+    supabaseUrl: (process.env.SUPABASE_URL || "").replace(/\/$/, ""),
+    supabaseKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
+    encryptionKey: process.env.HUB_ENCRYPTION_KEY || "",
+  };
+}
+
+export const isHubConfigured = () => Object.values(hubConfig()).every(Boolean);
+
+export type HubClient = {
+  id: string;
+  slug: string;
+  name: string;
+  handoff_url: string;
+  handoff_secret: string;
+  webhook_url: string;
+};
+
+// ---------- Base de datos (Supabase por REST, con la clave de servicio) ----------
+
+async function db<T>(path: string, init: { method?: string; body?: unknown; prefer?: string } = {}): Promise<T> {
+  const { supabaseUrl, supabaseKey } = hubConfig();
+  const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
+    method: init.method || "GET",
+    headers: {
+      apikey: supabaseKey,
+      Authorization: `Bearer ${supabaseKey}`,
+      "Content-Type": "application/json",
+      ...(init.prefer ? { Prefer: init.prefer } : {}),
+    },
+    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`Base de datos (${res.status}): ${text.slice(0, 200)}`);
+  return (text ? JSON.parse(text) : null) as T;
+}
+
+const CLIENT_FIELDS = "id,slug,name,handoff_url,handoff_secret,webhook_url";
+
+export async function clientByKey(key: string): Promise<HubClient | null> {
+  if (!/^[a-f0-9]{16,64}$/.test(key)) return null;
+  const rows = await db<HubClient[]>(`wa_clients?select=${CLIENT_FIELDS}&connect_key=eq.${key}&active=eq.true&limit=1`);
+  return rows[0] || null;
+}
+
+/** Cliente dueño de un número o de una cuenta de WhatsApp, para reenviarle un aviso. */
+export async function clientForIds(phoneNumberId?: string, wabaId?: string): Promise<HubClient | null> {
+  const filter = phoneNumberId && /^\d+$/.test(phoneNumberId)
+    ? `phone_number_id=eq.${phoneNumberId}`
+    : wabaId && /^\d+$/.test(wabaId)
+      ? `waba_id=eq.${wabaId}`
+      : null;
+  if (!filter) return null;
+  const rows = await db<{ wa_clients: HubClient | null }[]>(
+    `wa_connections?select=wa_clients(${CLIENT_FIELDS},active)&${filter}&limit=1`
+  );
+  return rows[0]?.wa_clients || null;
+}
+
+// ---------- Cifrado de los tokens guardados ----------
+
+const keyBytes = () => crypto.createHash("sha256").update(hubConfig().encryptionKey).digest();
+
+export function encrypt(text: string): string {
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", keyBytes(), iv);
+  const data = Buffer.concat([cipher.update(text, "utf8"), cipher.final()]);
+  return [iv, cipher.getAuthTag(), data].map((b) => b.toString("base64")).join(".");
+}
+
+export function decrypt(value: string): string {
+  const [iv, tag, data] = value.split(".").map((p) => Buffer.from(p, "base64"));
+  const decipher = crypto.createDecipheriv("aes-256-gcm", keyBytes(), iv);
+  decipher.setAuthTag(tag);
+  return Buffer.concat([decipher.update(data), decipher.final()]).toString("utf8");
+}
+
+// ---------- Firmas ----------
+
+const hmac = (secret: string, body: Buffer | string) => crypto.createHmac("sha256", secret).update(body).digest("hex");
+
+function safeEqual(a: string, b: string) {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
+/** ¿El aviso viene de Meta? HMAC-SHA256 del cuerpo tal cual llegó, con la clave secreta de la app. */
+export function validMetaSignature(raw: Buffer, header: string | null) {
+  const { appSecret } = hubConfig();
+  if (!appSecret || !header?.startsWith("sha256=")) return false;
+  return safeEqual(header, `sha256=${hmac(appSecret, raw)}`);
+}
+
+// ---------- Meta ----------
+
+async function graph<T = Record<string, unknown>>(path: string, token: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+  const res = await fetch(`${GRAPH}/${path}`, {
+    method: init.method || "GET",
+    headers: { Authorization: `Bearer ${token}`, ...(init.body ? { "Content-Type": "application/json" } : {}) },
+    body: init.body ? JSON.stringify(init.body) : undefined,
+    cache: "no-store",
+    signal: AbortSignal.timeout(15000),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Meta ${path.split("?")[0]} (${res.status}): ${data?.error?.message || ""}`.slice(0, 300));
+  return data as T;
+}
+
+type Phone = { id: string; display_phone_number?: string; verified_name?: string };
+
+/**
+ * Termina el registro que hizo el cliente con el botón de Meta: cambia el código por el token,
+ * busca el número, lo guarda en la central y se lo pasa a su tienda, que suscribe su propia
+ * dirección de avisos y pide la sincronización de la coexistencia.
+ */
+export async function connectClient(client: HubClient, input: { code: string; wabaId: string; phoneNumberId?: string }) {
+  const { appId, appSecret } = hubConfig();
+  if (!/^\d+$/.test(input.wabaId)) throw new Error("Meta no devolvió la cuenta de WhatsApp. Probá de nuevo.");
+
+  const params = new URLSearchParams({ client_id: appId, client_secret: appSecret, code: input.code });
+  const res = await fetch(`${GRAPH}/oauth/access_token?${params}`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+  const tokenData = await res.json().catch(() => ({}));
+  if (!res.ok || !tokenData.access_token) {
+    throw new Error(`Meta no aceptó el registro (${res.status}): ${tokenData?.error?.message || ""}`.slice(0, 300));
+  }
+  const token: string = tokenData.access_token;
+
+  const { data: phones = [] } = await graph<{ data?: Phone[] }>(
+    `${input.wabaId}/phone_numbers?fields=id,display_phone_number,verified_name`,
+    token
+  );
+  const phone = phones.find((p) => p.id === String(input.phoneNumberId)) || (phones.length === 1 ? phones[0] : null);
+  if (!phone) throw new Error("No se encontró el número en la cuenta de WhatsApp.");
+
+  const row = {
+    client_id: client.id,
+    waba_id: input.wabaId,
+    phone_number_id: phone.id,
+    display_phone: phone.display_phone_number || null,
+    verified_name: phone.verified_name || null,
+    token_enc: encrypt(token),
+    connected_at: new Date().toISOString(),
+  };
+
+  let handoffError: string | null = null;
+  try {
+    await handoff(client, { wabaId: input.wabaId, phoneNumberId: phone.id, token });
+  } catch (err) {
+    handoffError = err instanceof Error ? err.message : String(err);
+  }
+
+  await db("wa_connections?on_conflict=phone_number_id", {
+    method: "POST",
+    prefer: "resolution=merge-duplicates,return=minimal",
+    body: { ...row, status: handoffError ? "error" : "ok", last_error: handoffError },
+  });
+
+  if (handoffError) {
+    console.error(`[whatsapp-hub] ${client.slug}: la tienda no recibió el número:`, handoffError);
+    throw new Error("Meta conectó el número, pero la tienda no lo pudo guardar. Ya nos llegó el aviso y lo resolvemos.");
+  }
+  return { displayPhone: phone.display_phone_number || "", name: phone.verified_name || "" };
+}
+
+/** Le pasa el número conectado a la tienda del cliente, firmado con su clave compartida. */
+async function handoff(client: HubClient, data: { wabaId: string; phoneNumberId: string; token: string }) {
+  const body = JSON.stringify({ ...data, at: Date.now() });
+  const res = await fetch(client.handoff_url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Neo-Signature": `sha256=${hmac(client.handoff_secret, body)}` },
+    body,
+    cache: "no-store",
+    signal: AbortSignal.timeout(45000),
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`La tienda respondió ${res.status}: ${text.slice(0, 200)}`);
+  }
+}
+
+/** Ids de los números y cuentas de un aviso de Meta, para saber a qué cliente pertenece. */
+export function idsInPayload(payload: unknown): { phoneNumberId?: string; wabaId?: string } {
+  const entry = (payload as { entry?: { id?: string; changes?: { value?: { metadata?: { phone_number_id?: string } } }[] }[] })?.entry?.[0];
+  const phoneNumberId = entry?.changes?.find((c) => c.value?.metadata?.phone_number_id)?.value?.metadata?.phone_number_id;
+  return { phoneNumberId, wabaId: entry?.id };
+}
