@@ -38,7 +38,8 @@ async function db<T>(path: string, init: { method?: string; body?: unknown; pref
     method: init.method || "GET",
     headers: {
       apikey: supabaseKey,
-      Authorization: `Bearer ${supabaseKey}`,
+      // Las claves nuevas (sb_secret_...) van solo en apikey; las viejas (JWT) también como Bearer.
+      ...(supabaseKey.startsWith("eyJ") ? { Authorization: `Bearer ${supabaseKey}` } : {}),
       "Content-Type": "application/json",
       ...(init.prefer ? { Prefer: init.prefer } : {}),
     },
