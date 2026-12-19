@@ -64,7 +64,9 @@ export async function askNeoAssistant(messages: ChatMessage[], extraSystem = "")
       model,
       messages: [{ role: "system", content: SYSTEM_PROMPT + extraSystem }, ...messages.slice(-8)],
       temperature: 0.65,
-      max_tokens: 450,
+      // Con margen: algunos modelos gastan parte en "pensar" y la respuesta salía cortada a la mitad.
+      max_tokens: 1500,
+      reasoning: { effort: "low" },
     }),
     signal: AbortSignal.timeout(40000),
   });
@@ -74,5 +76,7 @@ export async function askNeoAssistant(messages: ChatMessage[], extraSystem = "")
     return null;
   }
   const data = await response.json();
-  return data.choices?.[0]?.message?.content || null;
+  const choice = data.choices?.[0];
+  if (choice?.finish_reason === "length") console.warn("[neo-asistente] respuesta cortada por largo", data.usage);
+  return choice?.message?.content?.trim() || null;
 }
