@@ -14,7 +14,9 @@ type Bot = { id: string; name: string; enabled: boolean };
 export default function ReplyControl({
   request,
   bots,
+  owner = false,
 }: {
+  owner?: boolean;
   request: (data: object) => Promise<Control>;
   bots: Bot[];
 }) {
@@ -159,8 +161,10 @@ export default function ReplyControl({
         )}
       </fieldset>
       <p>
-        Para usar un asistente, vinculá Meta y habilitalo en Asistentes. La
-        pausa local de la tienda tiene prioridad.
+        {owner
+          ? "Para usar un asistente, vinculá Meta y pedí su habilitación a Neo Core."
+          : "Para usar un asistente, vinculá Meta y habilitalo en Asistentes."}{" "}
+        La pausa local de la tienda tiene prioridad.
       </p>
       <p role="status">{busy ? "Consultando…" : notice}</p>
     </article>

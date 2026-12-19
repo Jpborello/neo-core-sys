@@ -16,8 +16,10 @@ const money = (n: number | null) =>
     : n.toLocaleString("es-AR", { style: "currency", currency: "ARS" });
 export default function Integrations({
   request,
+  readOnly = false,
 }: {
   request: (data: object) => Promise<Info>;
+  readOnly?: boolean;
 }) {
   const [info, setInfo] = useState<Info>();
   const [busy, setBusy] = useState(false);
@@ -79,19 +81,18 @@ export default function Integrations({
           <p>
             {info.enabled ? "Conectado" : "Desconectado"} · {info.origin}
           </p>
-          <p>
-            El laboratorio puede consultar productos publicados. Esta conexión
-            no activa WhatsApp ni modifica el stock.
-          </p>
+          <p>Consultá productos publicados sin modificar el stock.</p>
           <fieldset disabled={busy}>
             <div className={s.actions}>
               <button onClick={() => run("test")}>Probar conexión</button>
-              <button
-                className={info.enabled ? "" : s.primary}
-                onClick={() => run(info.enabled ? "disable" : "enable")}
-              >
-                {info.enabled ? "Desconectar" : "Conectar catálogo"}
-              </button>
+              {!readOnly && (
+                <button
+                  className={info.enabled ? "" : s.primary}
+                  onClick={() => run(info.enabled ? "disable" : "enable")}
+                >
+                  {info.enabled ? "Desconectar" : "Conectar catálogo"}
+                </button>
+              )}
             </div>
             {info.enabled && (
               <form
