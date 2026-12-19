@@ -47,10 +47,16 @@ ESTÁS RESPONDIENDO POR WHATSAPP (no en la web):
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
 /** Respuesta del asistente, o null si no hay IA configurada o falló. */
-export async function askNeoAssistant(messages: ChatMessage[], extraSystem = ""): Promise<string | null> {
+export type Usage = {request_id:string;model:string;input_tokens:number;output_tokens:number;cost_usd:number|null};
+type Meter = (usage:Usage)=>Promise<void>;
+export async function askNeoAssistant(messages: ChatMessage[], extraSystem = "", meter?: Meter): Promise<string | null> {
+  return askConfiguredAssistant(messages, SYSTEM_PROMPT + extraSystem, null, meter);
+}
+
+export async function askConfiguredAssistant(messages: ChatMessage[], system: string, configuredModel?: string | null, meter?:Meter): Promise<string | null> {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return null;
-  const model = process.env.OPENROUTER_MODEL || "google/gemini-3.7-flash";
+  const model = configuredModel?.trim() || process.env.OPENROUTER_MODEL || "google/gemini-3.7-flash";
 
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
@@ -62,7 +68,7 @@ export async function askNeoAssistant(messages: ChatMessage[], extraSystem = "")
     },
     body: JSON.stringify({
       model,
-      messages: [{ role: "system", content: SYSTEM_PROMPT + extraSystem }, ...messages.slice(-8)],
+      messages: [{ role: "system", content: system }, ...messages.slice(-8)],
       temperature: 0.65,
       // Con margen: algunos modelos gastan parte en "pensar" y la respuesta salía cortada a la mitad.
       max_tokens: 1500,
@@ -72,10 +78,18 @@ export async function askNeoAssistant(messages: ChatMessage[], extraSystem = "")
   });
 
   if (!response.ok) {
-    console.error("OpenRouter API Error:", response.status, await response.text().catch(() => ""));
+    console.error("OpenRouter API Error:", response.status);
     return null;
   }
   const data = await response.json();
+  const u = data.usage;
+  if (meter && Number.isSafeInteger(u?.prompt_tokens) && Number.isSafeInteger(u?.completion_tokens)) {
+    await meter({
+      request_id:data.id || crypto.randomUUID(), model:data.model || model,
+      input_tokens:u.prompt_tokens, output_tokens:u.completion_tokens,
+      cost_usd:typeof u.cost==="number" && u.cost>=0 ? u.cost : null
+    }).catch(()=>console.error("[ia] No se pudo registrar el consumo"));
+  }
   const choice = data.choices?.[0];
   if (choice?.finish_reason === "length") console.warn("[neo-asistente] respuesta cortada por largo", data.usage);
   return choice?.message?.content?.trim() || null;
