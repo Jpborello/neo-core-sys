@@ -84,7 +84,7 @@ export default function ConnectButton({ connectKey, appId, configId }: { connect
     const res = await fetch("/api/whatsapp/conectar", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: connectKey, code, ...session.current }),
+      body: JSON.stringify({ key: connectKey, code, ...session.current, pageUrl: window.location.origin + window.location.pathname }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || "No se pudo conectar el número.");

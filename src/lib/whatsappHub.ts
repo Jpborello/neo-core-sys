@@ -143,17 +143,29 @@ async function grantedWabaIds(token: string, appToken: string): Promise<string[]
   return [...new Set(ids)].filter((id) => /^\d+$/.test(id));
 }
 
-export async function connectClient(client: HubClient, input: { code: string; wabaId: string; phoneNumberId?: string }) {
+export async function connectClient(client: HubClient, input: { code: string; wabaId: string; phoneNumberId?: string; pageUrl?: string }) {
   const { appId, appSecret } = hubConfig();
   if (input.wabaId && !/^\d+$/.test(input.wabaId)) throw new Error("Meta no devolvió la cuenta de WhatsApp. Probá de nuevo.");
 
-  const params = new URLSearchParams({ client_id: appId, client_secret: appSecret, code: input.code });
-  const res = await fetch(`${GRAPH}/oauth/access_token?${params}`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
-  const tokenData = await res.json().catch(() => ({}));
-  if (!res.ok || !tokenData.access_token) {
-    throw new Error(`Meta no aceptó el registro (${res.status}): ${tokenData?.error?.message || ""}`.slice(0, 300));
+  // Según cómo abrió la ventana, Meta ata el código a una dirección de vuelta distinta: se prueban las posibles.
+  const redirects: (string | null)[] = [null, input.pageUrl || null, "https://www.neo-core-sys.com.ar/", ""];
+  let token = "";
+  let lastError = "";
+  for (const redirect of [...new Set(redirects)]) {
+    const params = new URLSearchParams({ client_id: appId, client_secret: appSecret, code: input.code });
+    if (redirect !== null) params.set("redirect_uri", redirect);
+    const res = await fetch(`${GRAPH}/oauth/access_token?${params}`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+    const tokenData = await res.json().catch(() => ({}));
+    if (res.ok && tokenData.access_token) {
+      token = tokenData.access_token;
+      console.info(`[whatsapp-hub] código aceptado con redirect_uri=${redirect === null ? "(sin)" : JSON.stringify(redirect)}`);
+      break;
+    }
+    lastError = `(${res.status}): ${tokenData?.error?.message || ""}`;
+    console.warn(`[whatsapp-hub] redirect_uri=${redirect === null ? "(sin)" : JSON.stringify(redirect)} rechazado ${lastError}`);
+    if (!/redirect_uri/i.test(lastError)) break; // otro problema (código vencido o usado): no tiene sentido seguir
   }
-  const token: string = tokenData.access_token;
+  if (!token) throw new Error(`Meta no aceptó el registro ${lastError}`.slice(0, 300));
 
   // Si la ventana de Meta no avisó qué cuenta se eligió, se averigua con los permisos que otorgó el cliente.
   const wabaIds = input.wabaId ? [input.wabaId] : await grantedWabaIds(token, `${appId}|${appSecret}`);

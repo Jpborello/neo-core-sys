@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   if (!isHubConfigured()) {
     return NextResponse.json({ error: "La conexión de WhatsApp todavía no está habilitada." }, { status: 503 });
   }
-  let body: { key?: unknown; code?: unknown; wabaId?: unknown; phoneNumberId?: unknown };
+  let body: { key?: unknown; code?: unknown; wabaId?: unknown; phoneNumberId?: unknown; pageUrl?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -25,6 +25,8 @@ export async function POST(request: Request) {
       code,
       wabaId: String(body.wabaId || ""),
       phoneNumberId: body.phoneNumberId ? String(body.phoneNumberId) : undefined,
+      // Solo se acepta una dirección del propio sitio.
+      pageUrl: /^https:\/\/www\.neo-core-sys\.com\.ar\/[\w/-]*$/.test(String(body.pageUrl || "")) ? String(body.pageUrl) : undefined,
     });
     return NextResponse.json({ ok: true, ...result });
   } catch (err) {
