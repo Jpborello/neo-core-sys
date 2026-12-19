@@ -63,6 +63,7 @@ export default function ConnectButton({ connectKey, appId, configId }: { connect
       try {
         const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
         if (data?.type !== "WA_EMBEDDED_SIGNUP") return;
+        console.info("[conectar-whatsapp] Meta:", data.event);
         if (String(data.event).startsWith("FINISH")) {
           session.current = { wabaId: data.data?.waba_id, phoneNumberId: data.data?.phone_number_id };
         } else if (data.event === "CANCEL") session.current = { cancelled: true };
@@ -79,7 +80,7 @@ export default function ConnectButton({ connectKey, appId, configId }: { connect
       await new Promise((r) => setTimeout(r, 200));
     }
     if (session.current.error) throw new Error(session.current.error);
-    if (!session.current.wabaId) throw new Error("Meta no devolvió la cuenta de WhatsApp. Probá de nuevo.");
+    // Sin el aviso de la ventana igual se manda el código: la central averigua la cuenta con los permisos otorgados.
     const res = await fetch("/api/whatsapp/conectar", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

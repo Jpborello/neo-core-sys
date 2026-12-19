@@ -131,9 +131,21 @@ type Phone = { id: string; display_phone_number?: string; verified_name?: string
  * busca el número, lo guarda en la central y se lo pasa a su tienda, que suscribe su propia
  * dirección de avisos y pide la sincronización de la coexistencia.
  */
+/** Cuentas de WhatsApp (WABA) a las que el cliente le dio acceso a la app en el registro. */
+async function grantedWabaIds(token: string, appToken: string): Promise<string[]> {
+  const params = new URLSearchParams({ input_token: token, access_token: appToken });
+  const res = await fetch(`${GRAPH}/debug_token?${params}`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+  const json = await res.json().catch(() => ({}));
+  const scopes: { scope?: string; target_ids?: string[] }[] = json?.data?.granular_scopes || [];
+  const ids = scopes
+    .filter((s) => s.scope === "whatsapp_business_management" || s.scope === "whatsapp_business_messaging")
+    .flatMap((s) => s.target_ids || []);
+  return [...new Set(ids)].filter((id) => /^\d+$/.test(id));
+}
+
 export async function connectClient(client: HubClient, input: { code: string; wabaId: string; phoneNumberId?: string }) {
   const { appId, appSecret } = hubConfig();
-  if (!/^\d+$/.test(input.wabaId)) throw new Error("Meta no devolvió la cuenta de WhatsApp. Probá de nuevo.");
+  if (input.wabaId && !/^\d+$/.test(input.wabaId)) throw new Error("Meta no devolvió la cuenta de WhatsApp. Probá de nuevo.");
 
   const params = new URLSearchParams({ client_id: appId, client_secret: appSecret, code: input.code });
   const res = await fetch(`${GRAPH}/oauth/access_token?${params}`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
@@ -143,12 +155,22 @@ export async function connectClient(client: HubClient, input: { code: string; wa
   }
   const token: string = tokenData.access_token;
 
-  const { data: phones = [] } = await graph<{ data?: Phone[] }>(
-    `${input.wabaId}/phone_numbers?fields=id,display_phone_number,verified_name`,
-    token
-  );
-  const phone = phones.find((p) => p.id === String(input.phoneNumberId)) || (phones.length === 1 ? phones[0] : null);
-  if (!phone) throw new Error("No se encontró el número en la cuenta de WhatsApp.");
+  // Si la ventana de Meta no avisó qué cuenta se eligió, se averigua con los permisos que otorgó el cliente.
+  const wabaIds = input.wabaId ? [input.wabaId] : await grantedWabaIds(token, `${appId}|${appSecret}`);
+  if (!wabaIds.length) throw new Error("Meta no devolvió la cuenta de WhatsApp. Probá de nuevo.");
+
+  const found: { wabaId: string; phone: Phone }[] = [];
+  for (const id of wabaIds) {
+    const { data: phones = [] } = await graph<{ data?: Phone[] }>(
+      `${id}/phone_numbers?fields=id,display_phone_number,verified_name`,
+      token
+    );
+    for (const phone of phones) found.push({ wabaId: id, phone });
+  }
+  const match = found.find((f) => f.phone.id === String(input.phoneNumberId)) || (found.length === 1 ? found[0] : null);
+  if (!match) throw new Error("No se encontró el número en la cuenta de WhatsApp.");
+  const { phone } = match;
+  input = { ...input, wabaId: match.wabaId };
 
   const row = {
     client_id: client.id,
