@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import s from "./panel.module.css";
 import Laboratory from "./Laboratory";
 import Integrations from "./Integrations";
+import ReplyControl from "./ReplyControl";
 import { companyModel, defaultCompanyModel } from "./model.mjs";
 
 type Company = { id: string; name: string; slug: string; active: boolean };
@@ -543,6 +544,15 @@ export default function Panel({ demo }: { demo: boolean }) {
                         ))}
                       </>
                     ))}
+                  {tab === 2 && token && !own && company.active && (
+                    <ReplyControl
+                      key={selected}
+                      bots={detail.bots}
+                      request={(data) =>
+                        api("control", { ...data, client: selected })
+                      }
+                    />
+                  )}
                   {tab === 2 && !own && (
                     <article>
                       <h2>Vinculá tu WhatsApp con el método oficial de Meta</h2>

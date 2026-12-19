@@ -58,6 +58,41 @@ export async function POST(request: Request) {
         { company: input.client, activate },
         auth,
       );
+    if (input?.action === "control") {
+      const allowed = await storeRpc();
+      if (!allowed.ok) return reply({}, allowed.status);
+      const { controlConfig } = await import("@/lib/whatsappControl");
+      const config = controlConfig(input.client);
+      if (!config) return reply({ configured: false });
+      const { client, mode, revision, binding, assistant } = input;
+      if (
+        mode !== undefined &&
+        !["paused", "store", "assistant"].includes(mode)
+      )
+        return reply({}, 400);
+      const result = await fetch(config.origin + "/api/neo/control", {
+        method: "POST",
+        redirect: "error",
+        cache: "no-store",
+        signal: AbortSignal.timeout(15000),
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + config.controlKey,
+        },
+        body: JSON.stringify({ client, mode, revision, binding, assistant }),
+      });
+      if (!result.ok) return reply({}, 502);
+      const state = await result.json();
+      return reply({
+        configured: true,
+        mode: state.mode,
+        revision: state.revision,
+        binding: state.binding,
+        assistant: state.assistant,
+        official: state.official,
+        localEnabled: state.localEnabled,
+      });
+    }
     if (input?.action === "store") {
       const state = await storeRpc();
       if (!state.ok) return reply({}, state.status);
