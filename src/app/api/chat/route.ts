@@ -119,7 +119,9 @@ ${waLink ? `\n📲 <a href="${waLink}">Contactar por WhatsApp directamente</a>` 
           ...messages.slice(-8), // Tomamos los últimos 8 mensajes para contexto óptimo
         ],
         temperature: 0.65,
-        max_tokens: 450,
+        // Con margen: algunos modelos gastan parte en "pensar" y la respuesta salía cortada a la mitad.
+        max_tokens: 1500,
+        reasoning: { effort: "low" },
       }),
     });
 
@@ -133,7 +135,9 @@ ${waLink ? `\n📲 <a href="${waLink}">Contactar por WhatsApp directamente</a>` 
     }
 
     const data = await response.json();
-    const reply = data.choices?.[0]?.message?.content || "No pude procesar la respuesta. Por favor reintenta.";
+    const choice = data.choices?.[0];
+    if (choice?.finish_reason === "length") console.warn("[chat-web] respuesta cortada por largo", data.usage);
+    const reply = choice?.message?.content?.trim() || "No pude procesar la respuesta. Por favor reintenta.";
 
     return NextResponse.json({ content: reply });
   } catch (error) {
