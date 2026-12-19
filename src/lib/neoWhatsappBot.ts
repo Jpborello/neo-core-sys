@@ -1,6 +1,7 @@
-import { askNeoAssistant, type ChatMessage, WHATSAPP_EXTRA } from "@/lib/neoAssistant";
+import { askConfiguredAssistant, askNeoAssistant, type ChatMessage, type Usage, WHATSAPP_EXTRA } from "@/lib/neoAssistant";
+import { companyProfile } from "@/lib/companyAssistant";
 import { sendTelegramNotification } from "@/lib/telegram";
-import { connectionToken, db, graph } from "@/lib/whatsappHub";
+import { connectionToken, db, graph, type HubClient } from "@/lib/whatsappHub";
 
 // Asistente propio de Neo Core Sys en WhatsApp (los números de la central que no van a ninguna tienda).
 // Responde las consultas con el mismo asistente de la web. Si alguien del equipo contesta a mano
@@ -47,7 +48,7 @@ function textOf(m: WaMessage) {
   return "";
 }
 
-export async function handleNeoWebhook(payload: unknown) {
+export async function handleNeoWebhook(payload: unknown, client: HubClient) {
   for (const entry of (payload as WaPayload)?.entry || []) {
     for (const change of entry.changes || []) {
       const value = change.value;
@@ -71,7 +72,7 @@ export async function handleNeoWebhook(payload: unknown) {
       const name = value.contacts?.[0]?.profile?.name || "";
       for (const message of value.messages || []) {
         try {
-          await handleIncoming(phoneNumberId, message, name);
+          await handleIncoming(phoneNumberId, message, name, client);
         } catch (err) {
           console.error("[neo-whatsapp] no se pudo contestar:", err);
         }
@@ -80,7 +81,7 @@ export async function handleNeoWebhook(payload: unknown) {
   }
 }
 
-async function handleIncoming(phoneNumberId: string, message: WaMessage, name: string) {
+async function handleIncoming(phoneNumberId: string, message: WaMessage, name: string, client: HubClient) {
   const chat = String(message.from || "").replace(/\D/g, "");
   if (!chat || !message.id) return;
   const sentAt = Number(message.timestamp) * 1000;
@@ -90,7 +91,8 @@ async function handleIncoming(phoneNumberId: string, message: WaMessage, name: s
   const content = text || `[mandó ${message.type === "audio" ? "un audio" : "una foto o archivo"}]`;
   if (!(await save(phoneNumberId, chat, "user", content, message.id))) return; // repetido
 
-  sendTelegramNotification(
+  const own = client.slug === "neo-core-sys";
+  if (own) sendTelegramNotification(
     `💬 <b>NUEVO MENSAJE EN EL WHATSAPP DE NEO</b>\n\n👤 <b>${escapeHtml(name || "Sin nombre")}</b> (+${chat})\n<i>"${escapeHtml(content.slice(0, 500))}"</i>\n\n📲 <a href="https://wa.me/${chat}">Abrir el chat</a>`
   ).catch(() => {});
 
@@ -103,7 +105,9 @@ async function handleIncoming(phoneNumberId: string, message: WaMessage, name: s
   const lastHuman = [...rows].reverse().find((r) => r.role === "human");
   if (lastHuman && Date.now() - new Date(lastHuman.created_at).getTime() < PAUSE_HOURS * 3600 * 1000) return;
 
-  const token = await connectionToken(phoneNumberId);
+  const profile = own ? null : await companyProfile(client, phoneNumberId, chat);
+  if (!own && !profile) return;
+  const token = await connectionToken(phoneNumberId, client.id);
   if (!token) {
     console.error("[neo-whatsapp] número sin conexión guardada:", phoneNumberId);
     return;
@@ -118,10 +122,23 @@ async function handleIncoming(phoneNumberId: string, message: WaMessage, name: s
   const conversation: ChatMessage[] = rows
     .filter((r) => r.role !== "human")
     .map((r) => ({ role: r.role === "assistant" ? "assistant" : "user", content: r.content }));
+  const meter = (usage:Usage) => db<void>("ai_usage?on_conflict=client_id,request_id", {
+    method:"POST", prefer:"resolution=ignore-duplicates,return=minimal",
+    body:{...usage,client_id:client.id,source:"whatsapp"},
+  });
   const reply = text
-    ? await askNeoAssistant(conversation, WHATSAPP_EXTRA + (name ? `\nLa persona figura en WhatsApp como "${name}".` : ""))
+    ? profile
+      ? await askConfiguredAssistant(conversation, profile.system, profile.model, meter)
+      : await askNeoAssistant(conversation, WHATSAPP_EXTRA + (name ? `\nLa persona figura en WhatsApp como "${name}".` : ""), meter)
     : "¡Hola! Por acá solo puedo leer mensajes escritos 🙈 ¿Me contás por texto en qué te puedo ayudar?";
   if (!reply) return;
+
+  if (profile) {
+    const current = await companyProfile(client, phoneNumberId, chat);
+    if (current?.id !== profile.id || current.system !== profile.system) return;
+  }
+  const latest = await history(phoneNumberId, chat, 1);
+  if (latest[0]?.wa_id !== message.id) return;
 
   const sent = await graph<{ messages?: { id?: string }[] }>(`${phoneNumberId}/messages`, token, {
     method: "POST",

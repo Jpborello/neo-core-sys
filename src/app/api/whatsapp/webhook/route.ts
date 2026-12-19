@@ -39,9 +39,9 @@ export async function POST(request: Request) {
         console.log("[whatsapp-hub] aviso sin cliente:", phoneNumberId || wabaId || "sin ids");
         return;
       }
-      // Número propio de Neo Core Sys: lo atiende el asistente de la central.
+      // Asistentes alojados en la central.
       if (!client.webhook_url) {
-        await handleNeoWebhook(payload);
+        await handleNeoWebhook(payload, client);
         return;
       }
       const res = await fetch(client.webhook_url, {

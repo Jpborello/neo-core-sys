@@ -63,16 +63,17 @@ export async function clientByKey(key: string): Promise<HubClient | null> {
 
 /** Cliente dueño de un número o de una cuenta de WhatsApp, para reenviarle un aviso. */
 export async function clientForIds(phoneNumberId?: string, wabaId?: string): Promise<HubClient | null> {
-  const filter = phoneNumberId && /^\d+$/.test(phoneNumberId)
-    ? `phone_number_id=eq.${phoneNumberId}`
-    : wabaId && /^\d+$/.test(wabaId)
-      ? `waba_id=eq.${wabaId}`
-      : null;
-  if (!filter) return null;
+  if (!phoneNumberId || !wabaId || !/^\d+$/.test(phoneNumberId) || !/^\d+$/.test(wabaId)) return null;
   const rows = await db<{ wa_clients: HubClient | null }[]>(
-    `wa_connections?select=wa_clients(${CLIENT_FIELDS},active)&${filter}&limit=1`
+    `wa_connections?select=wa_clients!inner(${CLIENT_FIELDS})&phone_number_id=eq.${phoneNumberId}` +
+    `&waba_id=eq.${wabaId}&status=eq.ok&wa_clients.active=eq.true&limit=2`
   );
-  return rows[0]?.wa_clients || null;
+  if (rows.length !== 1) return null;
+  const client = rows[0].wa_clients;
+  if (!client) return null;
+  if (!client.webhook_url && client.slug !== "neo-core-sys" &&
+      (client.handoff_url || process.env.WA_COMPANY_ASSISTANTS !== "true")) return null;
+  return client;
 }
 
 // ---------- Cifrado de los tokens guardados ----------
@@ -128,10 +129,10 @@ export async function graph<T = Record<string, unknown>>(path: string, token: st
 type Phone = { id: string; display_phone_number?: string; verified_name?: string };
 
 /** Token guardado (descifrado) de un número conectado a la central. */
-export async function connectionToken(phoneNumberId: string): Promise<string | null> {
+export async function connectionToken(phoneNumberId: string, clientId: string): Promise<string | null> {
   if (!/^\d+$/.test(phoneNumberId)) return null;
   const rows = await db<{ token_enc: string }[]>(
-    `wa_connections?select=token_enc&phone_number_id=eq.${phoneNumberId}&status=eq.ok&limit=1`
+    `wa_connections?select=token_enc,wa_clients!inner(active)&client_id=eq.${encodeURIComponent(clientId)}&wa_clients.active=eq.true&phone_number_id=eq.${phoneNumberId}&status=eq.ok&limit=1`
   );
   return rows[0] ? decrypt(rows[0].token_enc) : null;
 }
@@ -229,6 +230,13 @@ export async function connectClient(client: HubClient, input: { code: string; wa
     connected_at: new Date().toISOString(),
   };
 
+  // Antes de entregar el token o cambiar suscripciones, comprobar el titular.
+  const existing = await db<{ client_id: string }[]>(
+    `wa_connections?select=client_id&phone_number_id=eq.${encodeURIComponent(phone.id)}`
+  );
+  if (existing.some(row => row.client_id !== client.id)) {
+    throw new Error("El número ya está vinculado a otra empresa.");
+  }
   let handoffError: string | null = null;
   try {
     const data = { wabaId: input.wabaId, phoneNumberId: phone.id, token };
@@ -238,11 +246,14 @@ export async function connectClient(client: HubClient, input: { code: string; wa
     handoffError = err instanceof Error ? err.message : String(err);
   }
 
-  await db("wa_connections?on_conflict=phone_number_id", {
-    method: "POST",
-    prefer: "resolution=merge-duplicates,return=minimal",
+  const saved = await db<{ id: string }[]>(existing.length
+    ? `wa_connections?select=id&client_id=eq.${client.id}&phone_number_id=eq.${phone.id}`
+    : "wa_connections?select=id", {
+    method: existing.length ? "PATCH" : "POST",
+    prefer: "return=representation",
     body: { ...row, status: handoffError ? "error" : "ok", last_error: handoffError },
   });
+  if (saved.length !== 1) throw new Error("No se pudo confirmar la conexión.");
 
   if (handoffError) {
     console.error(`[whatsapp-hub] ${client.slug}: la tienda no recibió el número:`, handoffError);
@@ -267,9 +278,21 @@ async function handoff(client: HubClient, data: { wabaId: string; phoneNumberId:
   }
 }
 
-/** Ids de los números y cuentas de un aviso de Meta, para saber a qué cliente pertenece. */
+// El reenvío conserva el cuerpo firmado completo. Rechazar lotes sin destino único.
 export function idsInPayload(payload: unknown): { phoneNumberId?: string; wabaId?: string } {
-  const entry = (payload as { entry?: { id?: string; changes?: { value?: { metadata?: { phone_number_id?: string } } }[] }[] })?.entry?.[0];
-  const phoneNumberId = entry?.changes?.find((c) => c.value?.metadata?.phone_number_id)?.value?.metadata?.phone_number_id;
-  return { phoneNumberId, wabaId: entry?.id };
+  const entries = (payload as { entry?: { id?: string; changes?: { value?: { metadata?: { phone_number_id?: string } } }[] }[] })?.entry;
+  if (!Array.isArray(entries) || !entries.length) return {};
+  let phoneNumberId: string | undefined;
+  let wabaId: string | undefined;
+  for (const entry of entries) {
+    if (typeof entry?.id !== "string" || !/^\d+$/.test(entry.id) || (wabaId && wabaId !== entry.id)) return {};
+    wabaId = entry.id;
+    if (!Array.isArray(entry.changes) || !entry.changes.length) return {};
+    for (const change of entry.changes) {
+      const id = change?.value?.metadata?.phone_number_id;
+      if (typeof id !== "string" || !/^\d+$/.test(id) || (phoneNumberId && phoneNumberId !== id)) return {};
+      phoneNumberId = id;
+    }
+  }
+  return { phoneNumberId, wabaId };
 }

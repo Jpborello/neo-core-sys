@@ -1,0 +1,218 @@
+body:has(.panel) > :not(main, script, style, nextjs-portal) {
+  display: none;
+}
+.panel {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.panel fieldset {
+  border: 0;
+  min-width: 0;
+}
+.panel header,
+.panel nav,
+.panel aside {
+  position: static;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.panel header {
+  background: #211e19;
+  color: var(--paper);
+  padding: 16px 5vw;
+  justify-content: space-between;
+}
+.panel strong {
+  font: 600 24px var(--font-serif);
+}
+.panel i {
+  color: var(--ac-on-dark);
+}
+.panel small {
+  font: 12px/1.6 var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.panel button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  padding: 10px 15px;
+  border: 1px solid;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.panel button:hover,
+.panel [aria-pressed="true"] {
+  background: var(--ac-soft);
+  color: var(--ac-text);
+}
+.panel header button:hover {
+  color: white;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.actions a {
+  padding: 11px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  background: #176343;
+  color: white;
+}
+.actions a:hover {
+  background: #10492f;
+}
+.panel button.primary {
+  background: var(--ac-text);
+  color: white;
+  border-color: transparent;
+}
+.panel button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+.grid {
+  display: grid;
+  grid-template-columns: clamp(235px, 24vw, 360px) minmax(0, 1fr);
+  min-height: calc(100dvh - 80px);
+}
+.panel aside {
+  background: var(--card);
+  padding: 36px 2vw;
+  align-items: stretch;
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.panel aside button {
+  text-align: left;
+  border-color: var(--line);
+}
+.panel section,
+.login {
+  padding: clamp(24px, 4vw, 64px);
+  width: 100%;
+  max-width: 1100px;
+}
+.panel h1 {
+  font: 500 clamp(32px, 4vw, 62px) / 1.15 var(--font-serif);
+  letter-spacing: -0.04em;
+  margin: 10px 0 24px;
+}
+.panel h2 {
+  font: 500 26px var(--font-serif);
+  margin: 10px 0;
+}
+.panel nav {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+  gap: 4px;
+}
+.panel nav button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+.panel nav [aria-pressed="true"] {
+  border-color: var(--ac);
+  background: none;
+}
+.panel article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 18px 0;
+}
+.panel p:not(:empty) {
+  white-space: pre-wrap;
+  margin: 12px 0;
+  color: var(--ink-2);
+}
+.panel p[role="status"]:not(:empty) {
+  color: var(--ac-text);
+}
+.panel form {
+  display: grid;
+  gap: 18px;
+  max-width: 680px;
+}
+.panel .login {
+  margin: 4vh auto;
+  max-width: 550px;
+}
+.panel input:not([type="checkbox"]),
+.panel textarea {
+  width: 100%;
+  font: inherit;
+  display: block;
+  border-radius: 7px;
+  border: 1px solid #988e80;
+  background: var(--paper);
+  color: inherit;
+  padding: 12px;
+  margin-top: 6px;
+}
+.panel textarea {
+  min-height: 165px;
+  resize: vertical;
+}
+@media (max-width: 740px) {
+  .grid {
+    display: block;
+  }
+  .panel aside {
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panel aside small,
+  .panel aside input {
+    grid-column: 1/-1;
+  }
+  .panel nav button {
+    padding: 9px 6px;
+    font-size: 14px;
+  }
+  .panel header small {
+    order: 3;
+    width: 100%;
+  }
+}
+.lab {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.lab select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 7px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  margin-top: 6px;
+}
+.question,
+.answer {
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.question {
+  margin-left: 10%;
+  background: var(--ac-soft);
+}
+.answer {
+  margin-right: 5%;
+  background: var(--card);
+}
