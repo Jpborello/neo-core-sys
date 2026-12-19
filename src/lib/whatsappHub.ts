@@ -137,6 +137,7 @@ async function grantedWabaIds(token: string, appToken: string): Promise<string[]
   const res = await fetch(`${GRAPH}/debug_token?${params}`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
   const json = await res.json().catch(() => ({}));
   const scopes: { scope?: string; target_ids?: string[] }[] = json?.data?.granular_scopes || [];
+  console.info("[whatsapp-hub] permisos otorgados:", JSON.stringify({ scopes: json?.data?.scopes, granular: scopes, error: json?.error?.message }));
   const ids = scopes
     .filter((s) => s.scope === "whatsapp_business_management" || s.scope === "whatsapp_business_messaging")
     .flatMap((s) => s.target_ids || []);
