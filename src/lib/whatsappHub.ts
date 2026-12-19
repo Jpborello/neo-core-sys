@@ -143,12 +143,13 @@ async function grantedWabaIds(token: string, appToken: string): Promise<string[]
   return [...new Set(ids)].filter((id) => /^\d+$/.test(id));
 }
 
-export async function connectClient(client: HubClient, input: { code: string; wabaId: string; phoneNumberId?: string; pageUrl?: string }) {
+export async function connectClient(client: HubClient, input: { code: string; wabaId: string; phoneNumberId?: string; pageUrl?: string; redirectUri?: string }) {
   const { appId, appSecret } = hubConfig();
   if (input.wabaId && !/^\d+$/.test(input.wabaId)) throw new Error("Meta no devolvió la cuenta de WhatsApp. Probá de nuevo.");
 
   // Según cómo abrió la ventana, Meta ata el código a una dirección de vuelta distinta: se prueban las posibles.
   const redirects: (string | null)[] = [
+    input.redirectUri || null,
     null,
     "https://staticxx.facebook.com/x/connect/xd_arbiter/",
     "https://www.neo-core-sys.com.ar/",

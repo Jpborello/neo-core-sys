@@ -47,7 +47,7 @@ const fromFacebook = (origin: string) => {
   }
 };
 
-type Session = { wabaId?: string; phoneNumberId?: string; cancelled?: boolean; error?: string };
+type Session = { wabaId?: string; phoneNumberId?: string; cancelled?: boolean; error?: string; redirectUri?: string };
 
 /** Botón "Conectar WhatsApp" con el registro oficial de Meta (coexistencia con la app del celular). */
 export default function ConnectButton({ connectKey, appId, configId }: { connectKey: string; appId: string; configId: string }) {
@@ -65,9 +65,9 @@ export default function ConnectButton({ connectKey, appId, configId }: { connect
         if (data?.type !== "WA_EMBEDDED_SIGNUP") return;
         console.info("[conectar-whatsapp] Meta:", data.event);
         if (String(data.event).startsWith("FINISH")) {
-          session.current = { wabaId: data.data?.waba_id, phoneNumberId: data.data?.phone_number_id };
-        } else if (data.event === "CANCEL") session.current = { cancelled: true };
-        else if (data.event === "ERROR") session.current = { error: data.data?.error_message || "Meta mostró un error." };
+          session.current = { ...session.current, wabaId: data.data?.waba_id, phoneNumberId: data.data?.phone_number_id };
+        } else if (data.event === "CANCEL") session.current = { ...session.current, cancelled: true };
+        else if (data.event === "ERROR") session.current = { ...session.current, error: data.data?.error_message || "Meta mostró un error." };
       } catch {}
     };
     window.addEventListener("message", onMessage);
@@ -97,6 +97,20 @@ export default function ConnectButton({ connectKey, appId, configId }: { connect
     session.current = {};
     try {
       const FB = await loadSdk(appId);
+      // Meta exige canjear el código con la misma dirección de vuelta que usó la ventana:
+      // se toma de la dirección con la que el SDK abre esa ventana.
+      const originalOpen = window.open;
+      window.open = function (this: Window, ...args: Parameters<typeof window.open>) {
+        try {
+          const url = new URL(String(args[0] ?? ""), window.location.href);
+          const redirect = url.searchParams.get("redirect_uri");
+          if (redirect) session.current.redirectUri = redirect;
+        } catch {}
+        return originalOpen.apply(this, args);
+      } as typeof window.open;
+      setTimeout(() => {
+        window.open = originalOpen;
+      }, 3000);
       // El SDK de Facebook no acepta una función async como respuesta.
       FB.login(
         (response) => {

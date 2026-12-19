@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   if (!isHubConfigured()) {
     return NextResponse.json({ error: "La conexión de WhatsApp todavía no está habilitada." }, { status: 503 });
   }
-  let body: { key?: unknown; code?: unknown; wabaId?: unknown; phoneNumberId?: unknown; pageUrl?: unknown };
+  let body: { key?: unknown; code?: unknown; wabaId?: unknown; phoneNumberId?: unknown; pageUrl?: unknown; redirectUri?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -27,6 +27,10 @@ export async function POST(request: Request) {
       phoneNumberId: body.phoneNumberId ? String(body.phoneNumberId) : undefined,
       // Solo se acepta una dirección del propio sitio.
       pageUrl: /^https:\/\/www\.neo-core-sys\.com\.ar\/[\w/-]*$/.test(String(body.pageUrl || "")) ? String(body.pageUrl) : undefined,
+      // La dirección de vuelta que usó la ventana de Meta: solo se acepta la del SDK de Facebook o la del sitio.
+      redirectUri: /^https:\/\/(staticxx\.facebook\.com\/x\/connect\/xd_arbiter\/|www\.neo-core-sys\.com\.ar\/)/.test(String(body.redirectUri || ""))
+        ? String(body.redirectUri).slice(0, 2000)
+        : undefined,
     });
     return NextResponse.json({ ok: true, ...result });
   } catch (err) {
