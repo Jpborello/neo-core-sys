@@ -171,7 +171,7 @@ export default function ChatWidget() {
           {
             role: "assistant",
             content:
-              "Hubo un inconveniente momentáneo. Por favor reintentá o comunicate directamente con nosotros por WhatsApp al +54 9 341 798-1212.",
+              "Hubo un inconveniente momentáneo. Por favor reintentá o comunicate directamente con nosotros por WhatsApp al +54 9 341 641-9999.",
             time: getCurrentTime(),
           },
         ]);
@@ -323,7 +323,7 @@ export default function ChatWidget() {
               ¿Querés respuesta inmediata?
             </span>
             <a
-              href="https://wa.me/5493417981212?text=Hola!%20Estuve%20viendo%20la%20web%20de%20Neo%20Core%20Sys%20y%20quiero%20hacerles%20una%20consulta."
+              href="https://wa.me/5493416419999?text=Hola!%20Estuve%20viendo%20la%20web%20de%20Neo%20Core%20Sys%20y%20quiero%20hacerles%20una%20consulta."
               target="_blank"
               rel="noopener noreferrer"
               className={styles.whatsappLink}

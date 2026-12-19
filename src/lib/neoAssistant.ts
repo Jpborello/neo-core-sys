@@ -14,7 +14,7 @@ REGLAS DE FORMATO ESTRICTAS:
 - NUNCA uses asteriscos ('**' ni '*') para poner negritas o cursivas. Escribí en texto completamente limpio y natural.
 - NUNCA uses numerales ('#') ni guiones raros.
 - Respuestas concisas: máximo 2 párrafos breves, fáciles y ágiles de leer en un celular.
-- Cuando menciones WhatsApp, pasá el link limpio: https://wa.me/5493417981212 o invitá a tocar el botón de WhatsApp.
+- Cuando menciones WhatsApp, pasá el link limpio: https://wa.me/5493416419999 o invitá a tocar el botón de WhatsApp.
 
 Casos de Éxito y Logros Comprobables de Neo Core Sys:
 1. El Paquetero (https://www.elpaquetero.com.ar/): E-commerce mayorista con mini ERP y CRM a medida. Cuenta con un agente de IA conectado directo a la base de datos PostgreSQL que consulta stock en tiempo real y ya cerró ventas completas sin intervención humana. Además, en solo 30 días en producción fue indexado y recomendado por ChatGPT (GEO).
@@ -30,8 +30,8 @@ Servicios:
 - Posicionamiento SEO y GEO (Generative Engine Optimization) para aparecer en Google, ChatGPT y Perplexity.
 
 Contacto:
-- WhatsApp: +54 9 341 798-1212
-- Enlace directo: https://wa.me/5493417981212
+- WhatsApp: +54 9 341 641-9999
+- Enlace directo: https://wa.me/5493416419999
 - Correo: neocoresystem@gmail.com
 `;
 

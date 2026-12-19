@@ -15,7 +15,7 @@ REGLAS DE FORMATO ESTRICTAS:
 - NUNCA uses asteriscos ('**' ni '*') para poner negritas o cursivas. Escribí en texto completamente limpio y natural.
 - NUNCA uses numerales ('#') ni guiones raros.
 - Respuestas concisas: máximo 2 párrafos breves, fáciles y ágiles de leer en un celular.
-- Cuando menciones WhatsApp, pasá el link limpio: https://wa.me/5493417981212 o invitá a tocar el botón de WhatsApp.
+- Cuando menciones WhatsApp, pasá el link limpio: https://wa.me/5493416419999 o invitá a tocar el botón de WhatsApp.
 
 Casos de Éxito y Logros Comprobables de Neo Core Sys:
 1. El Paquetero (https://www.elpaquetero.com.ar/): E-commerce mayorista con mini ERP y CRM a medida. Cuenta con un agente de IA conectado directo a la base de datos PostgreSQL que consulta stock en tiempo real y ya cerró ventas completas sin intervención humana. Además, en solo 30 días en producción fue indexado y recomendado por ChatGPT (GEO).
@@ -31,8 +31,8 @@ Servicios:
 - Posicionamiento SEO y GEO (Generative Engine Optimization) para aparecer en Google, ChatGPT y Perplexity.
 
 Contacto:
-- WhatsApp: +54 9 341 798-1212
-- Enlace directo: https://wa.me/5493417981212
+- WhatsApp: +54 9 341 641-9999
+- Enlace directo: https://wa.me/5493416419999
 - Correo: neocoresystem@gmail.com
 `;
 
@@ -92,7 +92,7 @@ ${waLink ? `\n📲 <a href="${waLink}">Contactar por WhatsApp directamente</a>` 
       } else if (lastUserMsg.includes("mili") || lastUserMsg.includes("seo") || lastUserMsg.includes("google")) {
         fallbackText = "Con Las Manitos de Mili logramos una estrategia SEO local que alcanzó 68.6% de CTR en Google Search Console y posición media 2.1. Aplicamos datos estructurados y optimización GEO para que los clientes te encuentren primero.";
       } else if (lastUserMsg.includes("precio") || lastUserMsg.includes("presupuesto") || lastUserMsg.includes("cuanto") || lastUserMsg.includes("costo")) {
-        fallbackText = "Cada proyecto se presupuesta a medida según sus requerimientos (desde catálogos ágiles hasta sistemas ERP complejos). Si querés una estimación rápida sin cargo, podés escribirnos directo por WhatsApp al +54 9 341 798-1212.";
+        fallbackText = "Cada proyecto se presupuesta a medida según sus requerimientos (desde catálogos ágiles hasta sistemas ERP complejos). Si querés una estimación rápida sin cargo, podés escribirnos directo por WhatsApp al +54 9 341 641-9999.";
       } else if (lastUserMsg.includes("atfar") || lastUserMsg.includes("sindicato") || lastUserMsg.includes("farmacia")) {
         fallbackText = "Para ATFAR, la Asociación de Trabajadores de Farmacia de Rosario, desarrollamos el sitio institucional y el portal donde las farmacias empleadoras presentan sus declaraciones juradas mensuales (DDJJ) y pagan aportes, además del padrón de afiliados y la bolsa de empleo digital.";
       }

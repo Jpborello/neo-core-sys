@@ -134,10 +134,26 @@ export default function Home() {
                 <Link href="/#contacto" className="btn btn--solid">
                   Solicitar consulta
                 </Link>
+                <a
+                  href={whatsappLink("Hola! Quiero un asistente de WhatsApp como este para mi negocio.")}
+                  className="btn btn--line"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Escribinos por WhatsApp
+                </a>
                 <Link href="/#casos-de-exito" className="link-u">
                   Ver casos ↓
                 </Link>
               </div>
+              <p className={styles.metaBadge}>
+                <span className={styles.metaDot} aria-hidden="true" />
+                <span>
+                  <b>Proveedor Tecnológico de WhatsApp Business (Meta).</b> Conectamos el WhatsApp
+                  de tu negocio a un asistente con IA por la vía oficial, y vos seguís usando la app
+                  en el celular. Nuestro WhatsApp funciona así: escribinos y probalo.
+                </span>
+              </p>
             </div>
           </div>
         </div>
