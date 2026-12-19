@@ -141,6 +141,29 @@ export const CRM_FAQS: FaqItem[] = [
   },
 ];
 
+export const WHATSAPP_OFICIAL_FAQS: FaqItem[] = [
+  {
+    q: "¿Tengo que dejar de usar la app de WhatsApp Business?",
+    a: "No. Con la **coexistencia** de Meta seguís usando la app en tu celular con el mismo número, tus chats y tus contactos. El asistente contesta por la API oficial y vos podés intervenir desde el teléfono cuando quieras.",
+  },
+  {
+    q: "¿Qué diferencia hay con los bots que conectan WhatsApp con un código QR?",
+    a: "Los bots por QR usan WhatsApp Web de forma no oficial y **el número se puede bloquear** en cualquier momento. Nosotros conectamos tu número por la **API oficial de Meta**, como Proveedor Tecnológico aprobado, así que no hay riesgo de bloqueo por usar un bot.",
+  },
+  {
+    q: "¿Qué pasa si contesto yo un chat desde el celular?",
+    a: "El asistente lo detecta y **se corre de esa conversación** por unas horas para no pisarte. Los demás chats los sigue atendiendo.",
+  },
+  {
+    q: "¿Cuánto cobra Meta por usar la API oficial?",
+    a: "Responder los mensajes que te escriben los clientes **no tiene costo de Meta** dentro de las 24 horas de su último mensaje. Meta cobra los mensajes de plantilla que envía tu empresa por iniciativa propia, como recordatorios o promociones, y ese cargo lo paga cada negocio directamente a Meta.",
+  },
+  {
+    q: "¿Cómo se conecta mi número?",
+    a: "Te pasamos un **link de conexión**. Iniciás sesión con Facebook, elegís tu cuenta de negocio y tu número, y confirmás con un código desde la app. Tarda unos minutos y no hace falta cambiar de número.",
+  },
+];
+
 export const WHATSAPP_FAQS: FaqItem[] = [
   {
     q: "¿Qué diferencia hay entre un bot con IA y uno de opciones?",

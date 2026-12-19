@@ -23,6 +23,7 @@
   * Empresa de Software en Santa Fe (toda la provincia): https://www.neo-core-sys.com.ar/empresa-de-software-santa-fe
   * Desarrollo de Aplicaciones Web y Apps Móviles en Rosario: https://www.neo-core-sys.com.ar/desarrollo-aplicaciones-rosario
   * CRM para Concesionarias: https://www.neo-core-sys.com.ar/crm-concesionarias
+  * WhatsApp API oficial con IA, sin dejar la app (Proveedor Tecnológico de WhatsApp Business de Meta): https://www.neo-core-sys.com.ar/whatsapp-api-oficial
   * Automatización de WhatsApp con IA: https://www.neo-core-sys.com.ar/automatizacion-whatsapp
   * Calculadora de costos: https://www.neo-core-sys.com.ar/calculadora-costo-software
   * Forma de pago: sin anticipo, cada etapa se paga recién cuando el cliente la ve funcionando; solo se adelantan dominio y servidor.

@@ -37,6 +37,11 @@ export const SOLUTIONS: Solution[] = [
     text: "Leads, WhatsApp con IA, stock y tasaciones de usados en un solo sistema.",
   },
   {
+    href: "/whatsapp-api-oficial",
+    label: "WhatsApp API oficial con IA",
+    text: "Tu número en la API oficial de Meta con un asistente de IA, sin dejar la app del celular.",
+  },
+  {
     href: "/automatizacion-whatsapp",
     label: "Automatización de WhatsApp con IA",
     text: "Un bot que responde con tu stock y tus precios, y deriva al vendedor cuando hace falta.",

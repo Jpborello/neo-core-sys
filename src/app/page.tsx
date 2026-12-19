@@ -151,7 +151,10 @@ export default function Home() {
                 <span>
                   <b>Proveedor Tecnológico de WhatsApp Business (Meta).</b> Conectamos el WhatsApp
                   de tu negocio a un asistente con IA por la vía oficial, y vos seguís usando la app
-                  en el celular. Nuestro WhatsApp funciona así: escribinos y probalo.
+                  en el celular. Nuestro WhatsApp funciona así: escribinos y probalo.{" "}
+                  <Link href="/whatsapp-api-oficial" className="link-u">
+                    Cómo funciona
+                  </Link>
                 </span>
               </p>
             </div>
