@@ -25,14 +25,15 @@ export type HubClient = {
   id: string;
   slug: string;
   name: string;
-  handoff_url: string;
+  // Sin direcciones: el número es de Neo Core Sys y lo atiende el asistente propio de la central.
+  handoff_url: string | null;
   handoff_secret: string;
-  webhook_url: string;
+  webhook_url: string | null;
 };
 
 // ---------- Base de datos (Supabase por REST, con la clave de servicio) ----------
 
-async function db<T>(path: string, init: { method?: string; body?: unknown; prefer?: string } = {}): Promise<T> {
+export async function db<T>(path: string, init: { method?: string; body?: unknown; prefer?: string } = {}): Promise<T> {
   const { supabaseUrl, supabaseKey } = hubConfig();
   const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
     method: init.method || "GET",
@@ -111,7 +112,7 @@ export function validMetaSignature(raw: Buffer, header: string | null) {
 
 // ---------- Meta ----------
 
-async function graph<T = Record<string, unknown>>(path: string, token: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+export async function graph<T = Record<string, unknown>>(path: string, token: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const res = await fetch(`${GRAPH}/${path}`, {
     method: init.method || "GET",
     headers: { Authorization: `Bearer ${token}`, ...(init.body ? { "Content-Type": "application/json" } : {}) },
@@ -125,6 +126,33 @@ async function graph<T = Record<string, unknown>>(path: string, token: string, i
 }
 
 type Phone = { id: string; display_phone_number?: string; verified_name?: string };
+
+/** Token guardado (descifrado) de un número conectado a la central. */
+export async function connectionToken(phoneNumberId: string): Promise<string | null> {
+  if (!/^\d+$/.test(phoneNumberId)) return null;
+  const rows = await db<{ token_enc: string }[]>(
+    `wa_connections?select=token_enc&phone_number_id=eq.${phoneNumberId}&status=eq.ok&limit=1`
+  );
+  return rows[0] ? decrypt(rows[0].token_enc) : null;
+}
+
+/**
+ * Número propio de Neo Core Sys: los avisos quedan en la dirección de la app (esta central)
+ * y se pide la sincronización de la coexistencia, como hace cada tienda con el suyo.
+ */
+async function setupOwnNumber(data: { wabaId: string; phoneNumberId: string; token: string }) {
+  await graph(`${data.wabaId}/subscribed_apps`, data.token, { method: "POST" });
+  for (const syncType of ["smb_app_state_sync", "history"]) {
+    try {
+      await graph(`${data.phoneNumberId}/smb_app_data`, data.token, {
+        method: "POST",
+        body: { messaging_product: "whatsapp", sync_type: syncType },
+      });
+    } catch (err) {
+      console.error(`[whatsapp-hub] sincronización ${syncType}:`, err instanceof Error ? err.message : err);
+    }
+  }
+}
 
 /**
  * Termina el registro que hizo el cliente con el botón de Meta: cambia el código por el token,
@@ -203,7 +231,9 @@ export async function connectClient(client: HubClient, input: { code: string; wa
 
   let handoffError: string | null = null;
   try {
-    await handoff(client, { wabaId: input.wabaId, phoneNumberId: phone.id, token });
+    const data = { wabaId: input.wabaId, phoneNumberId: phone.id, token };
+    if (client.handoff_url) await handoff(client, data);
+    else await setupOwnNumber(data);
   } catch (err) {
     handoffError = err instanceof Error ? err.message : String(err);
   }
@@ -224,7 +254,7 @@ export async function connectClient(client: HubClient, input: { code: string; wa
 /** Le pasa el número conectado a la tienda del cliente, firmado con su clave compartida. */
 async function handoff(client: HubClient, data: { wabaId: string; phoneNumberId: string; token: string }) {
   const body = JSON.stringify({ ...data, at: Date.now() });
-  const res = await fetch(client.handoff_url, {
+  const res = await fetch(client.handoff_url as string, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Neo-Signature": `sha256=${hmac(client.handoff_secret, body)}` },
     body,

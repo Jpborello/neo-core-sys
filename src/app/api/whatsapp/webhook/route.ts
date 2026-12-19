@@ -1,4 +1,5 @@
 import { after, NextResponse } from "next/server";
+import { handleNeoWebhook } from "@/lib/neoWhatsappBot";
 import { clientForIds, hubConfig, idsInPayload, validMetaSignature } from "@/lib/whatsappHub";
 
 // Dirección de avisos de la app de Meta. Cada tienda suscribe su propia dirección al conectar el número,
@@ -36,6 +37,11 @@ export async function POST(request: Request) {
       const client = await clientForIds(phoneNumberId, wabaId);
       if (!client) {
         console.log("[whatsapp-hub] aviso sin cliente:", phoneNumberId || wabaId || "sin ids");
+        return;
+      }
+      // Número propio de Neo Core Sys: lo atiende el asistente de la central.
+      if (!client.webhook_url) {
+        await handleNeoWebhook(payload);
         return;
       }
       const res = await fetch(client.webhook_url, {
