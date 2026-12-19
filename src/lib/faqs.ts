@@ -143,12 +143,12 @@ export const CRM_FAQS: FaqItem[] = [
 
 export const WHATSAPP_OFICIAL_FAQS: FaqItem[] = [
   {
-    q: "¿Tengo que dejar de usar la app de WhatsApp Business?",
-    a: "No. Con la **coexistencia** de Meta seguís usando la app en tu celular con el mismo número, tus chats y tus contactos. El asistente contesta por la API oficial y vos podés intervenir desde el teléfono cuando quieras.",
+    q: "¿Tengo que cambiar de número?",
+    a: "Si tu cuenta es compatible con la **coexistencia** de Meta, no. Podés seguir atendiendo desde la app con el mismo número y pausar el asistente cuando quieras.",
   },
   {
     q: "¿Qué diferencia hay con los bots que conectan WhatsApp con un código QR?",
-    a: "Los bots por QR usan WhatsApp Web de forma no oficial y **el número se puede bloquear** en cualquier momento. Nosotros conectamos tu número por la **API oficial de Meta**, como Proveedor Tecnológico aprobado, así que no hay riesgo de bloqueo por usar un bot.",
+    a: "Usamos la **API oficial de Meta**, sin depender de una sesión de WhatsApp Web. La cuenta sigue sujeta a las políticas de WhatsApp Business.",
   },
   {
     q: "¿Qué pasa si contesto yo un chat desde el celular?",
@@ -160,7 +160,7 @@ export const WHATSAPP_OFICIAL_FAQS: FaqItem[] = [
   },
   {
     q: "¿Cómo se conecta mi número?",
-    a: "Te pasamos un **link de conexión**. Iniciás sesión con Facebook, elegís tu cuenta de negocio y tu número, y confirmás con un código desde la app. Tarda unos minutos y no hace falta cambiar de número.",
+    a: "Te pasamos un **link de conexión**. Iniciás sesión con Facebook, elegís tu cuenta de negocio y tu número, y confirmás con un código desde la app. Si tu cuenta admite coexistencia, no hace falta cambiar de número.",
   },
 ];
 

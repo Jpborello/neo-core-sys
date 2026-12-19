@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 const TITLE = "API Oficial de WhatsApp con IA, sin Dejar la App";
 const DESCRIPTION =
-  "Conectamos el WhatsApp de tu negocio a la API oficial de Meta con un asistente de IA, y seguís usando la app en el celular con el mismo número. Proveedor Tecnológico de WhatsApp Business.";
+  "Conectá un asistente de IA a la API oficial de Meta. Si tu cuenta es compatible, seguís usando WhatsApp Business con el mismo número y tu equipo puede intervenir.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -34,7 +34,7 @@ export default function WhatsappApiOficialPage() {
         name: "API oficial de WhatsApp Business con asistente de inteligencia artificial y coexistencia",
         serviceType: "Integración de la API oficial de WhatsApp Business",
         description:
-          "Conexión del número de WhatsApp de la empresa a la API oficial de Meta (WhatsApp Business Platform) con un asistente de IA que responde a los clientes, manteniendo el uso de la app WhatsApp Business en el celular (coexistencia). Neo Core Sys es Proveedor Tecnológico de WhatsApp Business.",
+          "Conexión del número de WhatsApp de la empresa a la API oficial de Meta (WhatsApp Business Platform) con un asistente de IA que responde a los clientes, con opción de seguir usando la app WhatsApp Business con el mismo número si la cuenta admite coexistencia. Neo Core Sys es Proveedor Tecnológico de WhatsApp Business.",
         areaServed: [
           { "@type": "Country", name: "Argentina" },
           { "@type": "City", name: "Rosario" },
@@ -43,10 +43,10 @@ export default function WhatsappApiOficialPage() {
       eyebrow="Proveedor Tecnológico de WhatsApp Business (Meta)"
       title={
         <>
-          WhatsApp <em>oficial</em> con IA, sin dejar la app.
+          Tu mismo <em>WhatsApp.</em> Vos decidís quién responde.
         </>
       }
-      lead={`Conectamos tu número a la API oficial de Meta y un asistente con IA atiende a tus clientes a toda hora. Vos seguís usando WhatsApp Business en el celular, con tus chats y tus contactos. Probalo ahora: escribinos al ${SITE.phoneDisplay} y te contesta el nuestro.`}
+      lead={`Si tu cuenta es compatible, conectamos tu número a la API oficial de Meta y seguís usando WhatsApp Business en el celular. El asistente responde las consultas habituales y tu equipo puede tomar la conversación cuando haga falta. Probalo ahora: escribinos al ${SITE.phoneDisplay} y te contesta el nuestro.`}
       whatsappHero="Hola! Quiero un asistente de WhatsApp como este para mi negocio."
       whatsappCta="Hola! Quiero conectar el WhatsApp oficial con IA en mi negocio."
       pains={{
@@ -59,8 +59,8 @@ export default function WhatsappApiOficialPage() {
         description: "Hasta ahora, poner un asistente en WhatsApp tenía un costo escondido.",
         items: [
           {
-            title: "Bots por QR que bloquean números",
-            text: "Conectan WhatsApp Web de forma no oficial. Funcionan un tiempo, hasta que Meta detecta el uso automatizado y el número queda bloqueado.",
+            title: "Bots por QR no oficiales",
+            text: "Se conectan a WhatsApp Web de forma no oficial y Meta puede restringir el número.",
           },
           {
             title: "Perder la app del celular",
@@ -83,11 +83,11 @@ export default function WhatsappApiOficialPage() {
         items: [
           {
             title: "Por la API oficial de Meta",
-            text: "Somos Proveedor Tecnológico aprobado por Meta. Tu número se conecta por la vía oficial: sin riesgo de bloqueo por usar un asistente.",
+            text: "Tu número se conecta por la API oficial de Meta, sin depender de una sesión de WhatsApp Web.",
           },
           {
             title: "Seguís usando la app",
-            text: "Gracias a la coexistencia, el mismo número sigue en WhatsApp Business en tu celular. Ves cada charla y contestás cuando quieras.",
+            text: "Si tu cuenta admite coexistencia, seguís usando el mismo número en WhatsApp Business. Podés leer y responder desde el celular como siempre.",
           },
           {
             title: "Un asistente que sabe de tu negocio",
